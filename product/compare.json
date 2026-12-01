@@ -1,7 +1,7 @@
 {
   "$comment": "Comparison register: /compare/ and one page per app. Source: bipe/docs/vs-whatsapp.md. Bipe status comes from the features of each threat, never from the copy. A competitor cell states what that app does, with a source in the app's list. No fact, no cell: never write 'we found nothing'. Repeat the research before a change. Each cell has a level for the summary table: on (on by default), setting (the user must turn it on), limited (a stated limit: beta, only non-contacts, both people must turn it on), none (a source shows the threat is not covered).",
   "version": 1,
-  "date": "2026-11-02",
+  "date": "2026-12-01",
   "pt": {
     "nav": "Comparar",
     "title": "Segurança nos apps de mensagens",
@@ -12,7 +12,7 @@
     "limitTitle": "O que o Bipe não resolve sozinho",
     "limit": "Os avisos do Bipe se aplicam às conversas no Bipe. Confira pedidos de dinheiro por um canal que você já conhece, mesmo quando a conta tem selo.",
     "sourcesTitle": "De onde vêm essas informações",
-    "sourcesNote": "Pesquisa feita em 2 de novembro de 2026, com base no que cada empresa publicou e no que a imprensa noticiou. Os apps mudam rápido. A gente atualiza esta página quando muda.",
+    "sourcesNote": "Pesquisa feita em 1 de dezembro de 2026, com base no que cada empresa publicou e no que a imprensa noticiou. Os apps mudam rápido. A gente atualiza esta página quando muda.",
     "aheadTitle": "Outros recursos do {app}",
     "tableTitle": "Resumo",
     "threatCol": "Risco",
@@ -33,7 +33,7 @@
     "limitTitle": "What Bipe cannot fix alone",
     "limit": "Bipe warnings apply to chats in Bipe. Check requests for money through a channel you already know, even when an account has a seal.",
     "sourcesTitle": "Where this comes from",
-    "sourcesNote": "Researched on 2 November 2026, from what each company published and the press reported. The apps change fast. We update this page when they do.",
+    "sourcesNote": "Researched on 1 December 2026, from what each company published and the press reported. The apps change fast. We update this page when they do.",
     "aheadTitle": "Other {app} features",
     "tableTitle": "Summary",
     "threatCol": "Risk",
@@ -189,6 +189,10 @@
           "url": "https://forbes.com.br/forbes-tech/2026/08/whatsapp-ganha-recurso-de-deteccao-de-golpes-por-inteligencia-artificial-em-versao-beta/"
         },
         {
+          "name": "Canaltech: Nova IA do WhatsApp começa a alertar usuários sobre tentativas de golpe (27 Aug 2026)",
+          "url": "https://canaltech.com.br/apps/nova-ia-do-whatsapp-comeca-a-alertar-usuarios-sobre-tentativas-de-golpe"
+        },
+        {
           "name": "MacMagazine: Meta anuncia novas proteções contra golpes no WhatsApp (11 Mar 2026)",
           "url": "https://macmagazine.com.br/post/2026/03/11/meta-anuncia-novas-protecoes-contra-golpes-no-whatsapp-facebook-e-messenger/"
         },
@@ -201,7 +205,7 @@
           "url": "https://www.malwarebytes.com/blog/news/2026/08/protect-your-whatsapp-account-with-new-passkey-and-2fa-upgrades"
         },
         {
-          "name": "Anadolu: WhatsApp bans over 6.8M scam-linked accounts",
+          "name": "Anadolu: WhatsApp bans over 6.8M scam-linked accounts (6 Aug 2025)",
           "url": "https://aa.com.tr/en/science-technology/whatsapp-bans-over-68m-scam-linked-accounts-meta-says/3651720"
         },
         {
@@ -231,7 +235,7 @@
           "Guarda muito pouco sobre você. Numa ordem judicial, o Signal diz que só tem a data de criação da conta e a última conexão.",
           "A foto de quem não está nos seus contatos fica embaçada até você tocar nela.",
           "Link num pedido de conversa não abre com um toque.",
-          "Desde agosto de 2026, confere sozinho as chaves de criptografia dos seus contatos."
+          "Desde agosto de 2026, você confere as chaves de criptografia de um contato com um toque. Não precisa comparar códigos."
         ]
       },
       "en": {
@@ -243,7 +247,7 @@
           "It keeps very little about you. Under a court order, Signal says it has only the account creation date and the last connection.",
           "Photos from people not in your contacts stay blurred until you tap them.",
           "Links in a message request do not open with a tap.",
-          "Since August 2026, it checks your contacts' encryption keys by itself."
+          "Since August 2026, you can check a contact's encryption keys with one tap. You do not need to compare codes."
         ]
       },
       "cells": {
@@ -301,6 +305,10 @@
         {
           "name": "Signal: Government communication (court orders)",
           "url": "https://signal.org/bigbrother/"
+        },
+        {
+          "name": "Signal: Grand jury subpoena, District of Columbia (3 Nov 2026)",
+          "url": "https://signal.org/bigbrother/district-of-columbia-2/"
         }
       ]
     },

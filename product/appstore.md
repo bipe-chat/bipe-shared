@@ -354,6 +354,7 @@ Source: bipe-app `ios/Bipe/PrivacyInfo.xcprivacy` (with the manifests of the two
 Decisions (21 October 2026, mz can overrule):
 
 - Product Interaction is linked: `app-growth` keys each account by an HMAC with a secret the server holds, so the server can link it back to the account.
+- Product Interaction stays declared although the app sends no analytics (3 December 2026, bipe-chat/bipe#1636). Apple counts data as collected when it leaves the device and the developer keeps it longer than the request needs. The server derives the `app-growth` milestones from the app's own API and Matrix requests and keeps them `retentionDaysKept` days (`registries/growth-events.json`), so the data is collected even though no analytics code runs in the app.
 - Crash Data and Performance Data are not collected: nothing in the app produces them since bipe-chat/bipe#55. Problem-report logs are Other Diagnostic Data.
 - Phone Number is declared (30 October 2026): the number a person links to the account stays on the server, encrypted (`phone-number` in `data.json`).
 - Location, Contacts, Photos or Videos and Audio Data stay declared. Since `e2ee-only-rooms` (parity.json, bipe-chat/bipe#78) the apps and the server make only end-to-end encrypted rooms, so the server cannot read them in chats. Only sticker packs stay readable by the server (ADR 0033: pack images are account data or room state, not encrypted).

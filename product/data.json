@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "date": "2026-11-09",
+  "date": "2026-12-03",
   "encarregado": null,
   "pt": {
     "nav": "LGPD",
     "title": "Seus dados no Bipe (LGPD)",
-    "meta": "Bipe, versão de testes. Atualizada em 5 de novembro de 2026.",
+    "meta": "Bipe, versão de testes. Atualizada em 3 de dezembro de 2026.",
     "lede": "Cada dado que o Bipe guarda, para quê, com qual base da LGPD, por quanto tempo e onde fica. A página é gerada do mesmo registro que a equipe usa para cuidar dos dados.",
     "policy": "O texto corrido está na [política de privacidade](/privacidade/).",
     "itemsTitle": "O que a gente guarda",
@@ -39,13 +39,13 @@
     ],
     "rightsHow": "Para apagar a conta, abra Você, Sua conta, Apagar conta no app. A conta é apagada 72 horas depois do pedido, e até lá qualquer aparelho conectado pode cancelar. Para qualquer outro pedido, [fale com a gente](/ajuda/).",
     "controllerTitle": "Quem cuida dos seus dados",
-    "controller": "Durante os testes, o Bipe é tocado pela Envisioning, que é a controladora dos dados.",
+    "controller": "Durante os testes, o Bipe é tocado pela Centaur Labs OÜ, a controladora dos dados: Sepapaja tn 6, Tallinn, Estônia, código de registro 16272218.",
     "encarregadoMissing": "O encarregado de dados ainda não foi nomeado. Até lá, os pedidos chegam pelo mesmo contato."
   },
   "en": {
     "nav": "LGPD",
     "title": "Your data on Bipe (LGPD)",
-    "meta": "Bipe, test version. Updated 5 November 2026.",
+    "meta": "Bipe, test version. Updated 3 December 2026.",
     "lede": "Every piece of data Bipe keeps, what it is for, its LGPD legal basis, how long we keep it and where it lives. The page is built from the same record the team uses to manage the data. The Portuguese version is the reference text.",
     "policy": "The plain-language text is in the [privacy policy](/en/privacy/).",
     "itemsTitle": "What we keep",
@@ -79,7 +79,7 @@
     ],
     "rightsHow": "To delete your account, open You, Your account, Delete account in the app. The account is deleted 72 hours after you ask, and until then any signed-in device can cancel. For any other request, [contact us](/en/help/).",
     "controllerTitle": "Who looks after your data",
-    "controller": "During testing, Bipe is run by Envisioning, the data controller.",
+    "controller": "During testing, Bipe is run by Centaur Labs OÜ, the data controller: Sepapaja tn 6, Tallinn, Estonia, registry code 16272218.",
     "encarregadoMissing": "The data protection officer (encarregado) is not yet named. Until then, requests go to the same contact."
   },
   "bases": [

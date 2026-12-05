@@ -106,10 +106,6 @@ O Bipe é um experimento da Envisioning. O código é aberto e está no GitHub, 
 
 golpe,falso parente,falso familiar,mensagens,conversa,pix,privacidade,família,grupos,stickers,brasil
 
-#### release_notes
-
-Primeira versão do Bipe na App Store.
-
 ### en-US
 
 #### name
@@ -170,10 +166,6 @@ Bipe is an experiment by Envisioning. The code is open source and on GitHub, so 
 #### keywords
 
 scam,fraud,messenger,messages,pix,privacy,family,groups,stickers,polls,brazil,chat
-
-#### release_notes
-
-The first version of Bipe on the App Store.
 
 ## Platform: Android (chat.bipe.app)
 

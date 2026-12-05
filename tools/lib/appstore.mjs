@@ -26,7 +26,7 @@ export const FIELDS = {
       promotional_text: { limit: 170 },
       description: { limit: 4000 },
       keywords: { limit: 100 },
-      release_notes: { limit: 4000 },
+      // No release_notes: the notes come from the changelog tool (house store standard §5, bipe-chat/bipe#1630).
     },
   },
   android: {
@@ -99,7 +99,9 @@ export function parseAppstore(text) {
     } else if (top.title === "Screenshots") {
       for (const sub of sections(top.body, 3).items) screenshots[sub.title] = table(sub.body);
     } else {
-      other[top.title] = Object.fromEntries(sections(top.body, 3).items.map((f) => [f.title, f.body]));
+      // `lead` is the text before the first ### of the section: ## App Privacy is a table with no ###.
+      const subs = sections(top.body, 3);
+      other[top.title] = { lead: subs.lead, ...Object.fromEntries(subs.items.map((f) => [f.title, f.body])) };
     }
   }
   return { platforms, screenshots, other, accessibility };

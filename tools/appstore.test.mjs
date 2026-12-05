@@ -13,6 +13,21 @@ test("product/appstore.md passes the store listing check", () => {
   assert.deepEqual(checkAppstore(loadAppstore(root), ledger), []);
 });
 
+test("release notes are not a listing field (bipe-chat/bipe#1630)", () => {
+  const listing = loadAppstore(root);
+  assert.equal(listing.platforms.ios.locales["pt-BR"].release_notes, undefined);
+  assert.equal(listing.platforms.ios.locales["en-US"].release_notes, undefined);
+  listing.platforms.ios.locales["pt-BR"].release_notes = "Primeira versão.";
+  assert.ok(checkAppstore(listing, ledger).includes("ios.pt-BR.release_notes: unknown field"));
+});
+
+test("## App Privacy keeps its table for the printout (bipe-chat/bipe#1630)", () => {
+  const privacy = loadAppstore(root).other["App Privacy"];
+  assert.match(privacy.lead, /^\| Data type \| Collected \| Linked to the person \| Purpose \|/m);
+  assert.match(privacy.lead, /^\| Email Address \|/m);
+  assert.equal(privacy.lead, text.slice(text.indexOf("## App Privacy\n") + "## App Privacy\n".length, text.indexOf("\n## Age rating")).trim());
+});
+
 test("Android full description is required in every locale (bipe-chat/bipe#457)", () => {
   const listing = parseAppstore(text);
   for (const locale of ["pt-BR", "en-US"]) assert.ok(playFullDescription(listing, locale).length > 0);

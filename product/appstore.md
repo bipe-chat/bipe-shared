@@ -4,8 +4,8 @@ The source of truth for the App Store and Google Play text, the screenshot panel
 
 Rules for the text:
 
-- Frame and claims: `bipe/docs/positioning.md` (ADR 0047). Voice: `bipe/docs/design/linguagem.md` (store text is Bipe voice: "para", never "pra").
-- Order (MZ, 2 November 2026): knowing who is talking first, the @ second, the scam warning third, data in Brazil fourth (with no ads in its sub), the company account fifth. Data in Brazil is the one panel title it gets, on the Brazil map; it stays out of section headings and the subtitle (bipe-chat/bipe#314, positioning.md). MZ, 2 November 2026: a "no ads" title over the map did not say what the map means.
+- Frame and claims: [Positioning: security means identity](https://docs-bipe.starlings.work/doc/strategy/positioning-security-means-identity) (ADR 0047). Voice: `bipe/docs/design/linguagem.md` (store text is Bipe voice: "para", never "pra").
+- Order (MZ, 2 November 2026): knowing who is talking first, the @ second, the scam warning third, data in Brazil fourth (with no ads in its sub), the company account fifth. Data in Brazil is the one panel title it gets, on the Brazil map; it stays out of section headings and the subtitle (bipe-chat/bipe#314, the Positioning document in Starlings). MZ, 2 November 2026: a "no ads" title over the map did not say what the map means.
 - Claim only features whose status in `parity.json` is `built`, `testing` or `policy` on that platform. Planned features stay out.
 - Every field passes the humanizer skill. No em or en dashes.
 

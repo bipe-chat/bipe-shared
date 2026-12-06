@@ -49,7 +49,7 @@
       "effect": "Tap on the source line: sets sourceSheet. The sheet states the limit: the sender's app sets the mark, a modified app can fake it, and the verified account of the sender is what a person can trust."
     },
     "cycleSpeed": {
-      "effect": "Tap on the speed button: normal, then oneAndHalf, then double, then normal again. A playing row changes speed at once. Pitch stays the same (iOS AVAudioPlayer.enableRate and rate; Android PlaybackParams.setSpeed). The next row starts at the speed chosen last. The transcript does not change."
+      "effect": "Tap on the speed button: normal, then oneAndHalf, then double, then normal again. A playing row changes speed at once. Pitch stays the same (iOS and Mac AVPlayer with audioTimePitchAlgorithm .spectral; Android PlaybackParams.setSpeed; web playbackRate with preservesPitch). The next row starts at the speed chosen last. The transcript does not change."
     },
     "togglePlay": {
       "effect": "Downloads the audio to the cache when needed, then plays or pauses. Starting one row stops any other."

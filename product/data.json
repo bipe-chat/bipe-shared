@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-08",
   "encarregado": null,
   "pt": {
     "nav": "LGPD",
     "title": "Seus dados no Bipe (LGPD)",
-    "meta": "Bipe, versão de testes. Atualizada em 3 de dezembro de 2026.",
+    "meta": "Bipe, versão de testes. Atualizada em 8 de dezembro de 2026.",
     "lede": "Cada dado que o Bipe guarda, para quê, com qual base da LGPD, por quanto tempo e onde fica. A página é gerada do mesmo registro que a equipe usa para cuidar dos dados.",
     "policy": "O texto corrido está na [política de privacidade](/privacidade/).",
     "itemsTitle": "O que a gente guarda",
@@ -45,7 +45,7 @@
   "en": {
     "nav": "LGPD",
     "title": "Your data on Bipe (LGPD)",
-    "meta": "Bipe, test version. Updated 3 December 2026.",
+    "meta": "Bipe, test version. Updated 8 December 2026.",
     "lede": "Every piece of data Bipe keeps, what it is for, its LGPD legal basis, how long we keep it and where it lives. The page is built from the same record the team uses to manage the data. The Portuguese version is the reference text.",
     "policy": "The plain-language text is in the [privacy policy](/en/privacy/).",
     "itemsTitle": "What we keep",
@@ -744,6 +744,25 @@
       }
     },
     {
+      "id": "location",
+      "basis": "contract",
+      "places": [
+        "server"
+      ],
+      "pt": {
+        "name": "Localização",
+        "what": "O ponto que você envia numa conversa: latitude e longitude com 6 casas decimais e, se você escolher, o zoom. Na localização ao vivo, o app manda uma nova posição cada vez que o celular anda a distância que você escolheu, por 15 minutos, 1 hora ou 8 horas. A posição vai na mensagem: em conversa criptografada, o servidor guarda embaralhada; em sala pública, guarda o texto. O app não guarda histórico de posições.",
+        "why": "Mostrar o lugar para quem está na conversa e acompanhar um trajeto enquanto o compartilhamento estiver ligado.",
+        "retention": "Enquanto a conversa existir no servidor, como as mensagens. O compartilhamento ao vivo para quando o tempo escolhido termina."
+      },
+      "en": {
+        "name": "Location",
+        "what": "The point you send in a conversation: latitude and longitude with 6 decimals and, if you choose, the zoom. With live location, the app sends a new position each time the phone moves the distance you chose, for 15 minutes, 1 hour or 8 hours. The position travels in the message: in an encrypted conversation the server stores it scrambled; in a public room it stores the text. The app keeps no position history.",
+        "why": "To show the place to the people in the conversation and to follow a route while sharing is on.",
+        "retention": "As long as the conversation exists on the server, like messages. Live sharing stops when the time you chose ends."
+      }
+    },
+    {
       "id": "voice-media",
       "basis": "contract",
       "places": [
@@ -789,13 +808,13 @@
       ],
       "pt": {
         "name": "Erros do servidor de mapas",
-        "what": "Quando um pedido de mapa falha: a data e hora e o endereço do mapa pedido, que tem o ponto do mapa (latitude e longitude). O Bipe não registra o endereço IP nem os pedidos que dão certo.",
+        "what": "Quando um pedido de mapa falha: a data e hora e o endereço do mapa pedido, que tem o ponto do mapa (latitude e longitude). O Bipe não registra o endereço IP nem os pedidos que dão certo. O registro de acesso da borda guarda só IP, porta e hora, sem o endereço do mapa.",
         "why": "Achar e corrigir falhas nos mapas das conversas.",
         "retention": "No máximo 30 dias. O registro fica só no servidor de mapas, que o apaga duas vezes por mês. O Bipe não copia esse registro para outro lugar."
       },
       "en": {
         "name": "Map server errors",
-        "what": "When a map request fails: the date and time and the address of the requested map, which holds the map point (latitude and longitude). Bipe does not log the IP address or the requests that succeed.",
+        "what": "When a map request fails: the date and time and the address of the requested map, which holds the map point (latitude and longitude). Bipe does not log the IP address or the requests that succeed. The edge access log keeps only IP, port and time, without the map address.",
         "why": "To find and fix failures of the maps in chats.",
         "retention": "At most 30 days. The log stays only on the map server, which deletes it twice a month. Bipe does not copy this log anywhere else."
       }
@@ -1355,13 +1374,13 @@
         "name": "Chamadas",
         "what": "Para levar o áudio e o vídeo, o servidor de chamadas do Bipe vê seu IP, seu ID e a conversa, e quando você entra e sai. O conteúdo da chamada é criptografado de ponta a ponta.",
         "why": "Fazer as chamadas funcionarem, também em redes móveis fracas.",
-        "retention": "Durante a chamada. O prazo dos registros do servidor de chamadas ainda não foi confirmado."
+        "retention": "Durante a chamada. Os registros de operação do servidor de chamadas ficam só no servidor, sem prazo por tempo: somem quando o servidor reinicia ou quando o log passa do limite de tamanho do sistema."
       },
       "en": {
         "name": "Calls",
         "what": "To carry audio and video, Bipe's call server sees your IP, your ID and the chat, and when you join and leave. The call content is end-to-end encrypted.",
         "why": "To make calls work, also on weak mobile networks.",
-        "retention": "During the call. The retention of the call server's logs is not yet confirmed."
+        "retention": "During the call. The call server's operation logs stay only on the server, with no time limit: they go when the server restarts or when the log passes the system's size limit."
       }
     },
     {
@@ -1374,14 +1393,14 @@
       "pt": {
         "name": "Denúncias",
         "what": "Quando você denuncia uma mensagem: a mensagem que você escolheu mandar, a conversa, o motivo e quem denunciou.",
-        "why": "Analisar golpes e abusos e agir contra a conta denunciada.",
-        "retention": "Ainda sem prazo definido."
+        "why": "Analisar golpes e abusos, agir contra a conta denunciada e responder a um pedido legal dentro do prazo de prescrição.",
+        "retention": "2 anos."
       },
       "en": {
         "name": "Reports",
         "what": "When you report a message: the message you chose to send, the chat, the reason and who reported it.",
-        "why": "To look into scams and abuse and act against the reported account.",
-        "retention": "No time limit set yet."
+        "why": "To look into scams and abuse, act against the reported account and answer a legal request inside the prescription period.",
+        "retention": "2 years."
       }
     },
     {

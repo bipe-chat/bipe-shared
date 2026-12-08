@@ -360,6 +360,17 @@ for (const i of data.items) {
   for (const l of ["pt", "en"]) for (const k of ["name", "what", "why", "retention"]) if (!i[l]?.[k]) fail(`data item ${i.id}: ${l}.${k}`);
 }
 for (const d of data.device) if (!d.pt || !d.en) fail(`data device ${d.id}`);
+// Retention enforcement (registries/retention.json, bipe-chat/bipe#1670): every item of the register names what enforces its
+// retention, and every entry names an item. bipe-api src/retention-check.ts checks the api: names against its own jobs.
+const retention = JSON.parse(readFileSync(join(root, "registries/retention.json"), "utf8"));
+if (retention.version !== 1 || typeof retention.items !== "object" || Array.isArray(retention.items)) fail("retention: version or items");
+const retentionKinds = /^(api:[A-Za-z][A-Za-z0-9]*(?:\.[a-z][A-Za-z0-9]*)?|infra:.+|external:.+|account|conversation|device|memory)$/;
+for (const i of data.items) {
+  const v = retention.items[i.id];
+  if (v === undefined) fail(`retention: data item ${i.id} has no entry in registries/retention.json`);
+  for (const one of Array.isArray(v) ? v : [v]) if (typeof one !== "string" || !retentionKinds.test(one)) fail(`retention: ${i.id} has a value that is not api:<name>, infra:<what>, external:<what>, account, conversation, device or memory`);
+}
+for (const id of Object.keys(retention.items)) if (!dataIds.has(id)) fail(`retention: ${id} is not an item of product/data.json`);
 // Privacy register (product/privacy.json, ADR 0109): who can read what, for /quem-pode-ler/.
 const privacy = JSON.parse(readFileSync(join(root, "product/privacy.json"), "utf8"));
 if (privacy.version !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(privacy.date)) fail("privacy: version or date");

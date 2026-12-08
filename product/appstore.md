@@ -102,6 +102,8 @@ Por enquanto, o Bipe abre por convite. Peça um código de convite a alguém que
 
 O Bipe é um experimento da Envisioning. O código é aberto e está no GitHub, para qualquer pessoa conferir.
 
+As fotos de exemplo das capturas de tela são feitas com IA. As pessoas são fictícias.
+
 #### keywords
 
 golpe,falso parente,falso familiar,mensagens,conversa,pix,privacidade,família,grupos,stickers,brasil
@@ -163,6 +165,8 @@ For now, Bipe opens by invite. Ask someone who uses it for an invite.
 
 Bipe is an experiment by Envisioning. The code is open source and on GitHub, so anyone can check it.
 
+The sample photos in the screenshots are made with AI. The people are fictional.
+
 #### keywords
 
 scam,fraud,messenger,messages,pix,privacy,family,groups,stickers,polls,brazil,chat
@@ -221,6 +225,8 @@ Por enquanto, o Bipe abre por convite. Peça um código de convite a alguém que
 
 O Bipe é um experimento da Envisioning. O código é aberto e está no GitHub, para qualquer pessoa conferir.
 
+As fotos de exemplo das capturas de tela são feitas com IA. As pessoas são fictícias.
+
 ### en-US
 
 #### title
@@ -272,6 +278,8 @@ AND MORE
 For now, Bipe opens by invite. Ask someone who uses it for an invite.
 
 Bipe is an experiment by Envisioning. The code is open source and on GitHub, so anyone can check it.
+
+The sample photos in the screenshots are made with AI. The people are fictional.
 ## Accessibility
 
 Generated from `product/accessibility.json` (`appStore`) by `node tools/check-appstore.mjs --write`. Do not edit by hand. The iPhone answers go to App Store Connect (bipe-app `node tools/asc.mjs accessibility`) only after the hand test with people who use these features (bipe-chat/bipe#505), because Apple asks to declare a label only when the common tasks work with it on.

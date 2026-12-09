@@ -333,7 +333,7 @@ if (data.encarregado !== null && !(data.encarregado?.name && data.encarregado?.c
 for (const l of ["pt", "en"]) {
   const c = data[l];
   for (const k of ["nav", "title", "meta", "lede", "policy", "itemsTitle", "outsideTitle", "outsideLede", "deviceTitle", "deviceLede", "notPersonal", "rightsTitle", "rightsHow", "controllerTitle", "controller", "encarregadoMissing"]) if (!c?.[k]) fail(`data.${l}.${k}`);
-  for (const k of ["what", "why", "basis", "retention", "where"]) if (!c.labels?.[k]) fail(`data.${l}.labels.${k}`);
+  for (const k of ["what", "why", "basis", "retention", "where", "atRest"]) if (!c.labels?.[k]) fail(`data.${l}.labels.${k}`);
   for (const k of ["yes", "no", "unknown"]) if (!c.brazil?.[k]) fail(`data.${l}.brazil.${k}`);
   if (!c.rights?.length || c.rights.some((x) => !x)) fail(`data.${l}.rights`);
 }
@@ -346,6 +346,7 @@ for (const b of data.bases) {
 const placeIds = new Set();
 for (const p of data.places) {
   if (!/^[a-z-]+$/.test(p.id) || placeIds.has(p.id) || ![true, false, null].includes(p.brazil) || !p.pt || !p.en) fail(`data place ${p.id}`);
+  if (!p.atRest?.pt || !p.atRest?.en) fail(`data place ${p.id}: atRest.pt and atRest.en say what protects the place at rest`);
   placeIds.add(p.id);
 }
 if (data.places[0]?.id !== "server" || data.places[0].brazil !== true) fail("data: the first place is the Bipe server, in Brazil");

@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "encarregado": null,
   "pt": {
     "nav": "LGPD",
     "title": "Seus dados no Bipe (LGPD)",
-    "meta": "Bipe, versão de testes. Atualizada em 8 de dezembro de 2026.",
+    "meta": "Bipe, versão de testes. Atualizada em 9 de dezembro de 2026.",
     "lede": "Cada dado que o Bipe guarda, para quê, com qual base da LGPD, por quanto tempo e onde fica. A página é gerada do mesmo registro que a equipe usa para cuidar dos dados.",
     "policy": "O texto corrido está na [política de privacidade](/privacidade/).",
     "itemsTitle": "O que a gente guarda",
@@ -15,6 +15,7 @@
       "basis": "Base legal",
       "retention": "Por quanto tempo",
       "where": "Onde fica",
+        "atRest": "Como fica guardado",
       "review": "Base legal proposta, em revisão."
     },
     "brazil": {
@@ -45,7 +46,7 @@
   "en": {
     "nav": "LGPD",
     "title": "Your data on Bipe (LGPD)",
-    "meta": "Bipe, test version. Updated 8 December 2026.",
+    "meta": "Bipe, test version. Updated 9 December 2026.",
     "lede": "Every piece of data Bipe keeps, what it is for, its LGPD legal basis, how long we keep it and where it lives. The page is built from the same record the team uses to manage the data. The Portuguese version is the reference text.",
     "policy": "The plain-language text is in the [privacy policy](/en/privacy/).",
     "itemsTitle": "What we keep",
@@ -55,6 +56,7 @@
       "basis": "Legal basis",
       "retention": "How long",
       "where": "Where it lives",
+        "atRest": "How it is stored",
       "review": "Proposed legal basis, under review."
     },
     "brazil": {
@@ -113,79 +115,131 @@
       "id": "server",
       "brazil": true,
       "pt": "Servidor do Bipe em São Paulo",
-      "en": "Bipe server in São Paulo"
+      "en": "Bipe server in São Paulo",
+      "atRest": {
+        "pt": "No disco da máquina do servidor, sem camada de criptografia própria. Se a nuvem criptografa o disco ainda não foi confirmado.",
+        "en": "On the server machine's disk, with no encryption layer of its own. Whether the cloud encrypts the disk is not yet confirmed."
+      }
     },
     {
       "id": "apple-push",
       "brazil": false,
       "pt": "Apple, serviço de notificações do iPhone",
-      "en": "Apple, the iPhone notification service"
+      "en": "Apple, the iPhone notification service",
+      "atRest": {
+        "pt": "Serviço da Apple ou do Google. A proteção é a do serviço; o Bipe não confere.",
+        "en": "An Apple or Google service. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "google-push",
       "brazil": false,
       "pt": "Google, serviço de notificações do Android (Firebase)",
-      "en": "Google, the Android notification service (Firebase)"
+      "en": "Google, the Android notification service (Firebase)",
+      "atRest": {
+        "pt": "Serviço da Apple ou do Google. A proteção é a do serviço; o Bipe não confere.",
+        "en": "An Apple or Google service. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "email-relay",
       "brazil": null,
       "pt": "Locaweb, o serviço que entrega os e-mails do Bipe",
-      "en": "Locaweb, the service that delivers Bipe's emails"
+      "en": "Locaweb, the service that delivers Bipe's emails",
+      "atRest": {
+        "pt": "No serviço de e-mail que entrega as mensagens do Bipe. A proteção é a do serviço; o Bipe não confere.",
+        "en": "In the email service that delivers Bipe's messages. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "icloud-keychain",
       "brazil": null,
       "pt": "Chaveiro do iCloud, na sua conta Apple",
-      "en": "iCloud Keychain, in your Apple account"
+      "en": "iCloud Keychain, in your Apple account",
+      "atRest": {
+        "pt": "No seu Chaveiro do iCloud, com a proteção da Apple.",
+        "en": "In your iCloud Keychain, with Apple's protection."
+      }
     },
     {
       "id": "google-block-store",
       "brazil": null,
       "pt": "Block Store do Google, na sua conta Google (Android)",
-      "en": "Google Block Store, in your Google account (Android)"
+      "en": "Google Block Store, in your Google account (Android)",
+      "atRest": {
+        "pt": "No Block Store da sua conta Google, com a proteção do Google.",
+        "en": "In your Google account's Block Store, with Google's protection."
+      }
     },
     {
       "id": "starlings",
       "brazil": false,
       "pt": "Starlings, o sistema de trabalho da Envisioning, na União Europeia",
-      "en": "Starlings, Envisioning's work system, in the European Union"
+      "en": "Starlings, Envisioning's work system, in the European Union",
+      "atRest": {
+        "pt": "No Starlings, o sistema de trabalho da equipe. A proteção é a do serviço; o Bipe não confere.",
+        "en": "In Starlings, the team's work system. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "apple-sign-in",
       "brazil": false,
       "pt": "Apple, quando você entra com a conta Apple para vincular ou voltar à conta",
-      "en": "Apple, when you sign in with your Apple account to link it or to get back in"
+      "en": "Apple, when you sign in with your Apple account to link it or to get back in",
+      "atRest": {
+        "pt": "Serviço da Apple ou do Google. A proteção é a do serviço; o Bipe não confere.",
+        "en": "An Apple or Google service. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "google-sign-in",
       "brazil": false,
       "pt": "Google, quando você entra com a conta Google para vincular ou voltar à conta",
-      "en": "Google, when you sign in with your Google account to link it or to get back in"
+      "en": "Google, when you sign in with your Google account to link it or to get back in",
+      "atRest": {
+        "pt": "Serviço da Apple ou do Google. A proteção é a do serviço; o Bipe não confere.",
+        "en": "An Apple or Google service. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "backups",
       "brazil": true,
       "pt": "Cópias de segurança cifradas, na Magalu Cloud no Brasil",
-      "en": "Encrypted backups, on Magalu Cloud in Brazil"
+      "en": "Encrypted backups, on Magalu Cloud in Brazil",
+      "atRest": {
+        "pt": "Cifradas com age antes de sair do servidor.",
+        "en": "Encrypted with age before they leave the server."
+      }
     },
     {
       "id": "apple-attest",
       "brazil": false,
       "pt": "Apple, que confirma que o pedido vem do app Bipe num iPhone",
-      "en": "Apple, which confirms that a request comes from the Bipe app on an iPhone"
+      "en": "Apple, which confirms that a request comes from the Bipe app on an iPhone",
+      "atRest": {
+        "pt": "Serviço da Apple ou do Google. A proteção é a do serviço; o Bipe não confere.",
+        "en": "An Apple or Google service. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "google-play",
       "brazil": false,
       "pt": "Google Play, de onde o app Android foi instalado",
-      "en": "Google Play, where the Android app was installed from"
+      "en": "Google Play, where the Android app was installed from",
+      "atRest": {
+        "pt": "Serviço da Apple ou do Google. A proteção é a do serviço; o Bipe não confere.",
+        "en": "An Apple or Google service. The protection is the service's own; Bipe does not check it."
+      }
     },
     {
       "id": "ai-operators",
       "brazil": null,
       "pt": "Quem opera o assistente de IA que você colocou na conversa",
-      "en": "Whoever runs the AI assistant you added to the chat"
+      "en": "Whoever runs the AI assistant you added to the chat",
+      "atRest": {
+        "pt": "No servidor de quem opera o assistente. A proteção é a desse operador; o Bipe não confere.",
+        "en": "On the server of whoever runs the assistant. The protection is that operator's own; Bipe does not check it."
+      }
     }
   ],
   "items": [

@@ -62,18 +62,17 @@
       ],
       "pt": {
         "name": "Quem fala com você",
-        "line": "A checagem procura sinais de golpe, e quem você não conhece chega como pedido. Em breve, um selo mostra o nome verificado."
+        "line": "Quem você não conhece chega como pedido, empresa verificada aparece com selo de CNPJ, e o Bipe avisa quando algo parece golpe."
       },
       "en": {
         "name": "Who is talking to you",
-        "line": "Checks look for scam signals, and people you don't know arrive as a request. Soon, a seal will show the verified name."
+        "line": "People you don't know arrive as a request, a verified business shows its CNPJ seal, and Bipe warns you when something looks like a scam."
       }
     },
     {
       "id": "you",
       "tentpoles": [
-        "handle",
-        "no-ads"
+        "calm"
       ],
       "areas": [
         "privacy"
@@ -118,13 +117,20 @@
       "features": [
         "scam-alerts",
         "requests",
+        "pix-check",
         "money-pause",
-        "verified-badge",
         "cnpj-badge",
+        "verified-badge",
         "reserved-names",
         "lookalikes",
+        "photo-match",
+        "theft-protection",
+        "no-sms",
+        "phone-account",
+        "new-phone",
+        "voice-transcript-display",
         "family-check",
-        "pix-check"
+        "bot-mark"
       ],
       "docs": [
         "bipe/docs/security.md",
@@ -134,12 +140,13 @@
       ],
       "pt": {
         "name": "Segurança",
-        "title": "Avisos para conferir antes de agir.",
-        "summary": "Quando a checagem encontra sinais de golpe, aparece um aviso com uma orientação. Quem não está nos seus contatos chega como pedido. Em breve, um selo mostra o nome verificado. Nenhuma dessas checagens garante que uma mensagem é segura.",
+        "title": "Saiba quem é antes de responder ou pagar.",
+        "summary": "Quem você não conhece chega como pedido e não toca. Empresa verificada aparece com selo de CNPJ. Quando uma mensagem tem sinais de golpe, o Bipe avisa e diz o que fazer, e você confere o código Pix antes de pagar. Nenhuma checagem garante que uma mensagem é segura.",
         "points": [
           "A checagem roda no seu celular, e a mensagem não sai dali.",
           "O aviso diz o que fazer: ligar para a pessoa, conferir no app do banco.",
-          "Em breve: selo com o nome verificado, gratuito e opcional. A checagem trata algumas letras parecidas, como O e 0, como a mesma letra."
+          "Nome de banco e de órgão público fica reservado. Letras disfarçadas, como O e 0, contam como a mesma letra.",
+          "Celular roubado? Pessoas de confiança marcam o aparelho, e sua conta não depende de código por SMS."
         ],
         "demos": [
           {
@@ -162,12 +169,13 @@
       },
       "en": {
         "name": "Trust",
-        "title": "Warnings to check before you act.",
-        "summary": "When checks find scam signals, a warning appears with advice. People outside your contacts arrive as a request. Soon, a seal will show the verified name. None of these checks guarantees that a message is safe.",
+        "title": "Know who it is before you answer or pay.",
+        "summary": "People you don't know arrive as a request and don't ring. A verified business shows its CNPJ seal. When a message shows scam signals, Bipe warns you and says what to do, and you can check a Pix code before you pay. No check guarantees that a message is safe.",
         "points": [
           "The check runs on your phone, so the message never leaves it.",
           "The warning says what to do: call the person, check your bank app.",
-          "Coming soon: a free, optional seal with the verified name. The name check treats some lookalikes, such as O and 0, as the same letter."
+          "Bank and public body names are reserved. Lookalike letters, such as O and 0, count as the same letter.",
+          "Phone stolen? People you trust can mark it, and your account does not depend on an SMS code."
         ],
         "demos": [
           {
@@ -190,155 +198,88 @@
       }
     },
     {
-      "id": "handle",
+      "id": "calm",
       "slug": {
-        "pt": "seu-arroba",
-        "en": "handles"
+        "pt": "tranquilidade",
+        "en": "peace-of-mind"
       },
       "status": "testing",
-      "features": [
-        "handles",
-        "profile-links",
-        "invites"
-      ],
-      "docs": [
-        "bipe/docs/usernames.md",
-        "bipe-shared/registries/handles.json"
-      ],
-      "pt": {
-        "name": "Seu @",
-        "title": "Seu @, não seu número.",
-        "summary": "Escolha um nome de usuário e passe só o @. Quem tem o link bipe.chat/@você abre a conversa direto, sem ver o seu número.",
-        "points": [
-          "Link e QR code do seu perfil, prontos para compartilhar.",
-          "A checagem compara ana.souza e anasouza como o mesmo @. Outros nomes parecidos podem passar.",
-          "Quem troca de @ espera 30 dias para trocar de novo. O @ antigo fica guardado por 90 dias."
-        ],
-        "demos": [
-          {
-            "title": "Seu @",
-            "caption": "Simulação. As regras de nome são as mesmas do app."
-          }
-        ]
-      },
-      "en": {
-        "name": "Your @",
-        "title": "Your @, not your number.",
-        "summary": "Pick a username and share only that. Anyone with the link bipe.chat/@you opens a chat with you without seeing your phone number.",
-        "points": [
-          "A link and a QR code for your profile, ready to share.",
-          "The check treats ana.souza and anasouza as the same @. Other similar names may pass.",
-          "After you change your @, you wait 30 days to change it again. Your old @ stays held for 90 days."
-        ],
-        "demos": [
-          {
-            "title": "Your @",
-            "caption": "Simulation. The name rules are the same as in the app."
-          }
-        ]
-      },
       "demos": [
-        "handle"
-      ]
-    },
-    {
-      "id": "no-ads",
-      "slug": {
-        "pt": "sem-anuncios",
-        "en": "no-ads"
-      },
-      "status": "policy",
-      "demo": null,
-      "features": [
-        "no-ads",
-        "free",
-        "brazil-servers",
-        "e2ee",
-        "open-source"
-      ],
-      "docs": [
-        "bipe/docs/strategy.md",
-        "bipe/docs/wedge.md",
-        "bipe/docs/hosting.md"
-      ],
-      "pt": {
-        "name": "Sem anúncio",
-        "title": "Sem anúncio. Seus dados não estão à venda.",
-        "summary": "O Bipe não vive de anúncio, então não tem motivo para juntar dados sobre você. É gratuito e vai continuar assim. As conversas ficam em servidores no Brasil, protegidas de ponta a ponta.",
-        "points": [
-          "Você nunca paga para usar o Bipe.",
-          "Nenhum anúncio, em nenhuma aba. Ninguém compra informação sobre você.",
-          "Servidores no Brasil, de empresas brasileiras.",
-          "Conversas protegidas de ponta a ponta desde a primeira mensagem."
-        ],
-        "demos": []
-      },
-      "en": {
-        "name": "No ads",
-        "title": "No ads. Your data is not for sale.",
-        "summary": "Bipe doesn't live on ads, so it has no reason to collect data about you. It's free and it will stay free. Chats live on servers in Brazil, encrypted end to end.",
-        "points": [
-          "You never pay to use Bipe.",
-          "No ads, in any tab. Nobody buys information about you.",
-          "Servers in Brazil, run by Brazilian companies.",
-          "Chats encrypted end to end from the first message."
-        ],
-        "demos": []
-      },
-      "demos": []
-    },
-    {
-      "id": "groups",
-      "slug": {
-        "pt": "pra-sua-turma",
-        "en": "groups"
-      },
-      "status": "planned",
-      "demos": [
+        "handle",
         "groups"
       ],
       "features": [
+        "handles",
+        "profile-links",
+        "invites",
+        "public-profile",
+        "phone-discovery",
+        "e2ee",
+        "no-ads",
+        "free",
+        "brazil-servers",
+        "open-source",
         "group-types",
         "polls",
+        "multi-account",
+        "app-lock",
+        "data-export",
+        "calls",
+        "stickers",
+        "location-sharing",
         "communities",
         "verified-groups",
-        "pix-cards",
-        "phone-discovery"
+        "pix-cards"
       ],
       "docs": [
+        "bipe/docs/usernames.md",
+        "bipe-shared/registries/handles.json",
+        "bipe/docs/strategy.md",
+        "bipe/docs/wedge.md",
+        "bipe/docs/hosting.md",
         "bipe/docs/groups.md",
         "bipe/docs/payments.md",
         "bipe/docs/social.md",
         "bipe/docs/phone-link.md"
       ],
       "pt": {
-        "name": "Para sua turma",
-        "title": "O grupo só te chama quando é com você.",
-        "summary": "O celular toca quando alguém te marca, te responde ou abre uma enquete. O resto chega em silêncio. Quando você abre o grupo, o que era para você aparece no topo.",
+        "name": "Tranquilidade",
+        "title": "Você decide quem te acha e o que toca.",
+        "summary": "Passe seu @ e o número fica com você. Quem você não conhece espera em Pedidos. O Bipe não tem anúncio, então ninguém junta dados sobre você para vender.",
         "points": [
-          "Abriu o grupo depois de um tempo? Quem te marcou e as enquetes que você ainda não votou aparecem primeiro.",
-          "Enquetes, mensagens fixadas e respostas em tópico já funcionam no app de testes.",
-          "Quem você já conhece aparece no Bipe desde o primeiro dia, se essa pessoa quiser."
+          "Escolha um @ e passe o link ou o QR code. Ninguém vê seu número.",
+          "Sem anúncio, em nenhuma aba. O Bipe é gratuito e vai continuar assim.",
+          "Conversas protegidas de ponta a ponta desde a primeira mensagem.",
+          "Em breve, o grupo só toca quando alguém te marca, te responde ou abre uma enquete."
         ],
         "demos": [
           {
-            "title": "Para sua turma",
+            "title": "Seu @, não seu número",
+            "caption": "Simulação. As regras de nome são as mesmas do app."
+          },
+          {
+            "title": "Grupo sem barulho",
             "caption": "Em breve no app. Ilustração com dados de exemplo."
           }
         ]
       },
       "en": {
-        "name": "For your people",
-        "title": "The group only calls you when it's about you.",
-        "summary": "Your phone buzzes when someone mentions you, replies to you or starts a poll. Everything else arrives quietly. When you open the group, what was meant for you sits at the top.",
+        "name": "Peace of mind",
+        "title": "You decide who finds you and what rings.",
+        "summary": "Share your @ and keep your number. People you don't know wait in Requests. Bipe has no ads, so nobody collects data about you to sell.",
         "points": [
-          "Back in the group after a while? Who mentioned you and the polls still waiting on your vote come first.",
-          "Polls, pinned messages and threads already work in the test app.",
-          "People you already know show up on Bipe from day one, if they choose to."
+          "Pick an @ and share the link or the QR code. Nobody sees your number.",
+          "No ads, in any tab. Bipe is free and will stay free.",
+          "Chats are end-to-end encrypted from the first message.",
+          "Coming soon: a group rings only when someone mentions you, replies to you or opens a poll."
         ],
         "demos": [
           {
-            "title": "For your people",
+            "title": "Your @, not your number",
+            "caption": "Simulation. The name rules are the same as in the app."
+          },
+          {
+            "title": "Quiet groups",
             "caption": "Coming to the app. Illustration with sample data."
           }
         ]
@@ -1996,533 +1937,6 @@
       ]
     }
   ],
-  "featuresHub": {
-    "pt": {
-      "lede": "Todos os recursos do Bipe. Cada um tem sua página, com o status no iPhone e no Android. Aviso de golpe, servidores no Brasil, seu @ no lugar do número e nenhum anúncio."
-    },
-    "en": {
-      "lede": "Every Bipe feature. Each one has its own page, with its status on iPhone and Android. Scam warnings, servers in Brazil, your @ instead of your number, and no ads."
-    }
-  },
-  "audiencesHub": {
-    "pt": {
-      "nav": "Pessoas e grupos",
-      "title": "Para quem é o Bipe",
-      "lede": "Como o Bipe serve cada grupo, com o que já funciona e o que ainda vem."
-    },
-    "en": {
-      "nav": "People and groups",
-      "title": "Who Bipe is for",
-      "lede": "How Bipe serves each group, with what already works and what is still coming."
-    }
-  },
-  "audiences": [
-    {
-      "id": "builders",
-      "icp": "circles",
-      "slug": {
-        "pt": "devs-e-criativos",
-        "en": "builders"
-      },
-      "sections": [
-        {
-          "id": "handle",
-          "features": [
-            "handles",
-            "profile-links",
-            "public-profile"
-          ]
-        },
-        {
-          "id": "groups",
-          "features": [
-            "group-types",
-            "polls",
-            "requests"
-          ]
-        },
-        {
-          "id": "check",
-          "features": [
-            "e2ee",
-            "open-source",
-            "brazil-servers"
-          ]
-        },
-        {
-          "id": "account",
-          "features": [
-            "no-sms",
-            "no-ads",
-            "free"
-          ]
-        },
-        {
-          "id": "build",
-          "features": [
-            "invites"
-          ]
-        }
-      ],
-      "pt": {
-        "name": "Devs e criativos",
-        "title": "Bipe para devs e criativos",
-        "headline": "Seu @ no lugar do número. Grupo que só toca quando é com você.",
-        "lede": "Para quem escolhe app pelo jeito que ele funciona: protegido de ponta a ponta, sem anúncio, sem código por SMS e com servidores no Brasil. O Bipe está em teste no iPhone e no Android, e cada retorno muda o app.",
-        "sections": [
-          {
-            "heading": "Passe o @, não o número",
-            "body": "Freela, cliente, evento, grupo de projeto: você passa o seu @ ou o seu link, e a conversa abre direto no app. Seu número fica com você."
-          },
-          {
-            "heading": "Grupo de trabalho que não te interrompe",
-            "body": "Grupo novo só toca quando alguém te marca, responde você ou abre uma enquete. Quando você volta, o que era para você aparece primeiro. E quem não está nos seus contatos chega como pedido."
-          },
-          {
-            "heading": "Dá para conferir",
-            "body": "A criptografia é a do Matrix, um padrão aberto. O código do app, do servidor e das regras de golpe é público, com licença livre. Os servidores ficam no Brasil, numa nuvem de empresa brasileira."
-          },
-          {
-            "heading": "Conta sem SMS e sem anúncio",
-            "body": "Você não entra por código de SMS, então quem clona seu chip não leva sua conta. Não tem anúncio em tela nenhuma e não tem plano pago."
-          },
-          {
-            "heading": "Teste e ajude a construir",
-            "body": "O Bipe abre por convite. Traga seu grupo, conte o que quebrou e o que faltou. O código é público, e você também pode contribuir."
-          }
-        ],
-        "note": "O Bipe está em testes no iPhone e no Android. Veja a disponibilidade na página de cada recurso.",
-        "cta": "Quer testar com o seu grupo e dar retorno? Fale com a gente.",
-        "ctaSubject": "Bipe para devs e criativos"
-      },
-      "en": {
-        "name": "Builders",
-        "title": "Bipe for builders",
-        "headline": "Your @ instead of your number. Groups that only ring when it's about you.",
-        "lede": "For people who pick an app by how it works: end-to-end encrypted, no ads, no SMS codes and servers in Brazil. Bipe is in testing on iPhone and Android, and every piece of feedback changes the app.",
-        "sections": [
-          {
-            "heading": "Share your @, not your number",
-            "body": "Freelance work, clients, events, project groups: you share your @ or your link, and the chat opens straight in the app. Your number stays with you."
-          },
-          {
-            "heading": "Work groups that don't interrupt you",
-            "body": "A new group only rings when someone mentions you, replies to you or starts a poll. When you come back, what was for you comes first. People who aren't in your contacts arrive as a request."
-          },
-          {
-            "heading": "You can check it",
-            "body": "The encryption is Matrix, an open standard. The code of the app, the server and the scam rules is public under a free licence. The servers are in Brazil, in a Brazilian company's cloud."
-          },
-          {
-            "heading": "An account with no SMS and no ads",
-            "body": "You don't sign in with an SMS code, so whoever clones your SIM doesn't get your account. No ads on any screen and no paid plan."
-          },
-          {
-            "heading": "Test it and help build it",
-            "body": "Bipe opens by invite. Bring your group and tell us what broke or was missing. The code is public, and you can contribute too."
-          }
-        ],
-        "note": "Bipe is in testing on iPhone and Android. Each feature page shows its availability.",
-        "cta": "Want to test it with your group and give feedback? Talk to us.",
-        "ctaSubject": "Bipe for builders"
-      }
-    },
-    {
-      "id": "families",
-      "icp": "family",
-      "slug": {
-        "pt": "familias",
-        "en": "families"
-      },
-      "sections": [
-        {
-          "id": "warning",
-          "features": [
-            "scam-alerts",
-            "money-pause"
-          ]
-        },
-        {
-          "id": "who",
-          "features": [
-            "verified-badge",
-            "family-check",
-            "lookalikes"
-          ]
-        },
-        {
-          "id": "strangers",
-          "features": [
-            "requests",
-            "no-sms"
-          ]
-        },
-        {
-          "id": "account",
-          "features": [
-            "phone-account",
-            "new-phone"
-          ]
-        },
-        {
-          "id": "pay",
-          "features": [
-            "pix-cards"
-          ]
-        },
-        {
-          "id": "bring",
-          "features": [
-            "invites",
-            "group-types"
-          ]
-        }
-      ],
-      "pt": {
-        "name": "Famílias",
-        "title": "Bipe para famílias",
-        "headline": "Avisos para sua família conferir antes de pagar.",
-        "lede": "O golpe do falso parente pode começar com uma foto e um número novo. No Bipe, quem não está nos contatos chega como pedido, e a checagem procura sinais suspeitos. Em breve, o selo mostra o nome verificado. Mesmo com selo, confira um pedido de dinheiro por outro meio.",
-        "sections": [
-          {
-            "heading": "Um aviso antes do Pix",
-            "body": "Se a checagem encontra sinais suspeitos, o aviso aparece embaixo da mensagem e orienta o que conferir. A pausa de 5 segundos dá tempo para pensar; não confirma se o pedido é verdadeiro."
-          },
-          {
-            "heading": "Quem é quem",
-            "body": "O selo vem com o nome que o banco conferiu. Se o contato salvo como Mãe tem outro nome verificado, o app pergunta se é a mesma pessoa."
-          },
-          {
-            "heading": "Estranho não entra direto",
-            "body": "Quem não está nos seus contatos chega como pedido. E como não tem código por SMS, quem clona o chip não leva a conta."
-          },
-          {
-            "heading": "Conta que não pede senha difícil",
-            "body": "Pai e mãe não precisam de e-mail nem de senha complicada. A conta fica no celular, com uma senha de 8 números, como a do banco. Se o celular quebrar ou sumir, tem mais de um jeito de voltar para a conta, e alguém da família pode ajudar."
-          },
-          {
-            "heading": "Pagar para o nome certo",
-            "body": "O pedido de Pix mostra o nome que o banco vai mostrar. Se aparecer outro nome, não pague."
-          },
-          {
-            "heading": "Traga a família",
-            "body": "Mande um convite, e quem entra chega direto na sua conversa. O grupo da família só toca quando é com você."
-          }
-        ],
-        "note": "O Bipe está em testes no iPhone e no Android. Veja a disponibilidade na página de cada recurso.",
-        "cta": "Quer proteger a sua família desde o começo? Fale com a gente.",
-        "ctaSubject": "Bipe para famílias"
-      },
-      "en": {
-        "name": "Families",
-        "title": "Bipe for families",
-        "headline": "Warnings to help your family check before paying.",
-        "lede": "A fake-relative scam can start with a photo and a new number. On Bipe, people outside your contacts arrive as a request, and checks look for suspicious signals. Soon, the seal will show the verified name. Even with a seal, check a money request through another channel.",
-        "sections": [
-          {
-            "heading": "A warning before the Pix",
-            "body": "If checks find suspicious signals, a warning appears under the message and suggests what to check. The five-second pause gives you time to think; it does not prove the request is real."
-          },
-          {
-            "heading": "Who is who",
-            "body": "The seal carries the name your bank checked. If the contact saved as Mom has a different verified name, the app asks if it is the same person."
-          },
-          {
-            "heading": "Strangers don't walk in",
-            "body": "People who aren't in your contacts arrive as a request. And with no SMS code, whoever clones the SIM doesn't get the account."
-          },
-          {
-            "heading": "An account with no hard password",
-            "body": "Mom and dad don't need an email or a complicated password. The account lives on the phone, with an 8-digit PIN, like their bank's. If the phone breaks or goes missing, there is more than one way back to the account, and someone in the family can help."
-          },
-          {
-            "heading": "Pay the right name",
-            "body": "A Pix request shows the name your bank will show. If you see another name, don't pay."
-          },
-          {
-            "heading": "Bring the family",
-            "body": "Send an invite, and whoever joins lands straight in your chat. The family group only rings when it's about you."
-          }
-        ],
-        "note": "Bipe is in testing on iPhone and Android. Each feature page shows its availability.",
-        "cta": "Want to protect your family from the start? Talk to us.",
-        "ctaSubject": "Bipe for families"
-      }
-    },
-    {
-      "id": "abroad",
-      "icp": "family",
-      "slug": {
-        "pt": "brasileiros-no-exterior",
-        "en": "brazilians-abroad"
-      },
-      "sections": [
-        {
-          "id": "handle",
-          "features": [
-            "handles",
-            "profile-links",
-            "phone-discovery"
-          ]
-        },
-        {
-          "id": "you",
-          "features": [
-            "verified-badge",
-            "family-check",
-            "requests",
-            "scam-alerts"
-          ]
-        },
-        {
-          "id": "anywhere",
-          "features": [
-            "phone-account",
-            "new-phone",
-            "e2ee",
-            "no-sms",
-            "brazil-servers"
-          ]
-        }
-      ],
-      "pt": {
-        "name": "Brasileiros no exterior",
-        "title": "Bipe para brasileiros no exterior",
-        "headline": "Seu @ continua o mesmo quando você muda de país.",
-        "lede": "Quem mora fora troca de número e pode passar dias sem falar com casa. O golpista pode aproveitar e dizer que é você. Seu @ não muda com o chip. Os pedidos de conversa e as checagens ajudam sua família a conferir quem escreveu.",
-        "sections": [
-          {
-            "heading": "Seu @ não muda com o chip",
-            "body": "Você troca de país e de chip, e o seu @ continua o mesmo. Quem tem o seu link fala com você em qualquer lugar."
-          },
-          {
-            "heading": "Sua família confere o nome",
-            "body": "O selo vem com o seu nome verificado. Se alguém usa a sua foto com outro número, a mensagem chega como pedido, e o aviso aparece quando tem pedido de Pix com pressa."
-          },
-          {
-            "heading": "De qualquer lugar, com a mesma conta",
-            "body": "A conta fica no seu celular, não no seu número. Trocou de aparelho, de chip ou de país, você volta para a conta sem código por SMS. Toda conversa é protegida de ponta a ponta, e os servidores ficam no Brasil."
-          }
-        ],
-        "note": "O Bipe está em testes no iPhone e no Android. Veja a disponibilidade na página de cada recurso.",
-        "cta": "Mora fora e quer testar com a família? Fale com a gente.",
-        "ctaSubject": "Bipe para brasileiros no exterior"
-      },
-      "en": {
-        "name": "Brazilians abroad",
-        "title": "Bipe for Brazilians abroad",
-        "headline": "Your @ stays the same when you move abroad.",
-        "lede": "People abroad change numbers and may go days without talking to family. A scammer can exploit that and claim to be you. Your @ does not change with your SIM. Message requests and checks help your family check who wrote.",
-        "sections": [
-          {
-            "heading": "Your @ doesn't change with the SIM",
-            "body": "You change country and SIM, and your @ stays the same. Anyone with your link can reach you anywhere."
-          },
-          {
-            "heading": "Your family checks the name",
-            "body": "The seal carries your verified name. If someone uses your photo with another number, the message arrives as a request, and a warning appears on a rushed Pix request."
-          },
-          {
-            "heading": "From anywhere, with the same account",
-            "body": "Your account lives on your phone, not on your number. New phone, new SIM or new country, you get back into your account with no SMS code. Every chat is end-to-end encrypted, and the servers are in Brazil."
-          }
-        ],
-        "note": "Bipe is in testing on iPhone and Android. Each feature page shows its availability.",
-        "cta": "Live abroad and want to test with your family? Talk to us.",
-        "ctaSubject": "Bipe for Brazilians abroad"
-      }
-    },
-    {
-      "id": "groups",
-      "icp": "communities",
-      "slug": {
-        "pt": "grupos-e-comunidades",
-        "en": "groups-and-communities"
-      },
-      "sections": [
-        {
-          "id": "identity",
-          "features": [
-            "verified-badge",
-            "cnpj-badge",
-            "lookalikes",
-            "scam-alerts"
-          ]
-        },
-        {
-          "id": "groups",
-          "features": [
-            "communities",
-            "group-types",
-            "polls"
-          ]
-        },
-        {
-          "id": "members",
-          "features": [
-            "verified-groups",
-            "requests",
-            "handles"
-          ]
-        },
-        {
-          "id": "money",
-          "features": [
-            "pix-charges",
-            "pix-cards",
-            "money-pause"
-          ]
-        }
-      ],
-      "pt": {
-        "name": "Grupos e comunidades",
-        "title": "Bipe para grupos e comunidades",
-        "headline": "Um nome verificado para quem organiza.",
-        "lede": "Igreja, associação, time ou coletivo: quem organiza também pode ter nome e foto copiados. Em breve, o selo mostra o nome verificado da pessoa ou da organização. Ele não garante que um pedido de Pix é legítimo.",
-        "sections": [
-          {
-            "heading": "Confira o nome de quem organiza",
-            "body": "Golpista copia nome e foto de quem organiza, seja pastor, padre, técnico ou presidente da associação, para pedir Pix. No Bipe, o selo mostra o nome verificado de cada pessoa, e a organização com CNPJ verificado ganha um selo com o nome que está na Receita."
-          },
-          {
-            "heading": "Cada grupo no seu lugar, os avisos num lugar só",
-            "body": "A comunidade junta os grupos debaixo de um nome só. Os avisos ficam numa sala onde só quem organiza posta, e cada pessoa entra só nos grupos que quer."
-          },
-          {
-            "heading": "Quem entra no grupo",
-            "body": "Dá para deixar um grupo só para quem tem selo verificado. Quem não está nos seus contatos chega como pedido, e ninguém precisa mostrar o número para o grupo todo."
-          },
-          {
-            "heading": "Mensalidade, dízimo e vaquinha para o nome certo",
-            "body": "A cobrança por Pix mostra o CNPJ da organização no cartão, e o banco mostra o nome de quem recebe antes de você pagar. O Bipe não cobra taxa sobre a cobrança."
-          }
-        ],
-        "note": "O Bipe está em testes no iPhone e no Android. Veja a disponibilidade na página de cada recurso.",
-        "cta": "Organiza um grupo grande? Fale com a gente.",
-        "ctaSubject": "Bipe para grupos e comunidades"
-      },
-      "en": {
-        "name": "Groups and communities",
-        "title": "Bipe for groups and communities",
-        "headline": "A verified name for the organisers.",
-        "lede": "Church, association, team or collective: an organiser's name and photo can be copied too. Soon, a seal will show the verified person or organisation name. It does not guarantee that a Pix request is legitimate.",
-        "sections": [
-          {
-            "heading": "Check the organiser’s name",
-            "body": "Scammers copy an organiser's name and photo, a pastor, a priest, a coach or an association's president, to ask for a Pix. On Bipe, the seal shows each person's verified name, and an organisation with a verified CNPJ gets a seal with its name from the federal register."
-          },
-          {
-            "heading": "Each group in its place, notices in one place",
-            "body": "A community brings the groups together under one name. Notices go to a room where only the organisers post, and each person joins only the groups they want."
-          },
-          {
-            "heading": "Who joins the group",
-            "body": "A group can admit only people with a verified seal. People who aren't in your contacts arrive as a request, and nobody has to show their number to the whole group."
-          },
-          {
-            "heading": "Fees, tithes and collections to the right name",
-            "body": "A Pix charge shows the organisation's CNPJ on the card, and your bank shows who receives the money before you pay. Bipe takes no fee on the charge."
-          }
-        ],
-        "note": "Bipe is in testing on iPhone and Android. Each feature page shows its availability.",
-        "cta": "Do you run a big group? Talk to us.",
-        "ctaSubject": "Bipe for groups and communities"
-      }
-    },
-    {
-      "id": "professionals",
-      "icp": "national",
-      "slug": {
-        "pt": "profissionais",
-        "en": "professionals"
-      },
-      "sections": [
-        {
-          "id": "link",
-          "features": [
-            "handles",
-            "profile-links",
-            "public-profile"
-          ]
-        },
-        {
-          "id": "clients",
-          "features": [
-            "requests",
-            "e2ee"
-          ]
-        },
-        {
-          "id": "name",
-          "features": [
-            "verified-badge",
-            "lookalikes"
-          ]
-        },
-        {
-          "id": "account",
-          "features": [
-            "no-sms",
-            "no-ads"
-          ]
-        }
-      ],
-      "pt": {
-        "name": "Profissionais",
-        "title": "Bipe para profissionais",
-        "headline": "O cliente fala com você pelo @, não pelo seu número pessoal.",
-        "lede": "Médica, advogado, professora, terapeuta, corretor: muita gente passa o número pessoal para cliente. No Bipe, você passa um link, quem não está nos seus contatos chega como pedido, e o seu número fica com você.",
-        "sections": [
-          {
-            "heading": "Um link no lugar do número",
-            "body": "Coloque o seu link no cartão, no site ou na bio. Com o app instalado, a conversa abre direto. Se quiser, o link mostra nome, foto e bio."
-          },
-          {
-            "heading": "Cliente novo chega como pedido",
-            "body": "Quem não está nos seus contatos chega como pedido, separado das suas conversas. Você decide quando responder, e a conversa é protegida de ponta a ponta."
-          },
-          {
-            "heading": "Seu nome não vira golpe",
-            "body": "Golpista usa nome de profissional para pedir Pix a cliente. O selo mostra o seu nome verificado, e trocar uma letra não engana a checagem."
-          },
-          {
-            "heading": "Sem chip e sem anúncio",
-            "body": "Você não entra por código de SMS, então quem clona o seu chip não leva a conta. E não tem anúncio em tela nenhuma."
-          }
-        ],
-        "note": "O Bipe está em testes no iPhone e no Android. Veja a disponibilidade na página de cada recurso.",
-        "cta": "Atende cliente pelo celular? Fale com a gente.",
-        "ctaSubject": "Bipe para profissionais"
-      },
-      "en": {
-        "name": "Professionals",
-        "title": "Bipe for professionals",
-        "headline": "Clients reach you by your @, not your personal number.",
-        "lede": "Doctors, lawyers, teachers, therapists, realtors: many people give clients their personal number. On Bipe, you share a link, people who aren't in your contacts arrive as a request, and your number stays with you.",
-        "sections": [
-          {
-            "heading": "A link instead of your number",
-            "body": "Put your link on your card, your site or your bio. With the app installed, the chat opens directly. If you want, the link shows your name, photo and bio."
-          },
-          {
-            "heading": "New clients arrive as a request",
-            "body": "People who aren't in your contacts arrive as a request, apart from your chats. You decide when to answer, and the chat is end-to-end encrypted."
-          },
-          {
-            "heading": "Your name doesn't become a scam",
-            "body": "Scammers use a professional's name to ask clients for a Pix. The seal shows your verified name, and swapping a letter doesn't fool the check."
-          },
-          {
-            "heading": "No SIM risk and no ads",
-            "body": "You don't sign in with an SMS code, so whoever clones your SIM doesn't get the account. And there are no ads on any screen."
-          }
-        ],
-        "note": "Bipe is in testing on iPhone and Android. Each feature page shows its availability.",
-        "cta": "Do you serve clients from your phone? Talk to us.",
-        "ctaSubject": "Bipe for professionals"
-      }
-    }
-  ],
   "about": {
     "pt": {
       "title": "Sobre o Bipe",
@@ -2554,21 +1968,25 @@
     }
   },
   "redirects": {
-    "$comment": "Old tentpole paths and where they now live.",
+    "$comment": "Retired paths and where they now live. bipe-web adds the feature, audience and comparison pages it no longer renders (src/retired.ts).",
     "/contra-golpe/": "/confianca/",
     "/identidade/": "/confianca/",
     "/en/scam-warnings/": "/en/trust/",
     "/en/identity/": "/en/trust/",
-    "/bipe-e-whatsapp/": "/compare/whatsapp/",
-    "/en/bipe-and-whatsapp/": "/en/compare/whatsapp/",
-    "/comparar/": "/compare/",
-    "/comparar/whatsapp/": "/compare/whatsapp/",
-    "/comparar/signal/": "/compare/signal/",
-    "/comparar/telegram/": "/compare/telegram/",
-    "/para/igrejas/": "/para/grupos-e-comunidades/",
-    "/en/for/churches/": "/en/for/groups-and-communities/",
-    "/parceiros/": "/organizacoes/parceiros/",
-    "/en/partners/": "/en/organisations/partners/"
+    "/comparar/": "/bipe-e-whatsapp/",
+    "/comparar/whatsapp/": "/bipe-e-whatsapp/",
+    "/comparar/signal/": "/bipe-e-whatsapp/",
+    "/comparar/telegram/": "/bipe-e-whatsapp/",
+    "/parceiros/": "/organizacoes/",
+    "/en/partners/": "/en/organisations/",
+    "/seu-arroba/": "/tranquilidade/",
+    "/en/handles/": "/en/peace-of-mind/",
+    "/sem-anuncios/": "/tranquilidade/",
+    "/en/no-ads/": "/en/peace-of-mind/",
+    "/pra-sua-turma/": "/tranquilidade/",
+    "/en/groups/": "/en/peace-of-mind/",
+    "/empresas/": "/organizacoes/",
+    "/en/business/": "/en/organisations/"
   },
   "origin": {
     "pt": {
@@ -3725,16 +3143,16 @@
     "pt": {
       "nav": "Para organizações",
       "label": "Para organizações",
-      "title": "Fale com seus clientes no Bipe, com os dados no Brasil.",
-      "lede": "Os dados e os servidores do Bipe ficam no Brasil, sob a lei brasileira. Empresas, instituições, associações e órgãos públicos falam com o cliente com o nome verificado pelo CNPJ. O Bipe para organizações ainda não está no ar. Conte para a gente como vocês falam com os clientes hoje e quanto isso custa.",
+      "title": "Seu nome verificado em cada conversa, com preço fixo.",
+      "lede": "Golpista copia o nome e a foto da sua organização. No Bipe, o cliente vê o selo com o CNPJ verificado, e quem copia não ganha o selo. Você paga um valor fixo por mês, sem preço por mensagem. Mantenha o WhatsApp para o resto e traga para o Bipe as conversas com dinheiro: cobrança, agendamento e avisos. O Bipe para organizações ainda não está no ar.",
       "why": {
         "heading": "Por que o Bipe",
         "points": [
-          "Os dados e os servidores ficam no Brasil.",
           "O cliente vê o selo e o CNPJ da sua organização em toda conversa.",
-          "Quem copia seu nome e sua foto não ganha o selo.",
-          "No Bipe não tem preço por mensagem.",
-          "O código é aberto. Qualquer pessoa pode conferir o que o app faz."
+          "Quem copia seu nome e sua foto não ganha o selo. Nome de banco, loja e órgão público fica reservado para a conta com CNPJ verificado.",
+          "Preço fixo por mês, pelo número de pessoas que vocês atendem. Não tem preço por mensagem.",
+          "Quem atende usa a mesma fila, cada um no próprio celular.",
+          "Os dados e os servidores ficam no Brasil, e o código é aberto."
         ]
       },
       "figureCaption": "Simulação: uma clínica com CNPJ verificado confirma uma consulta, e o cliente responde na mesma conversa.",
@@ -3749,8 +3167,8 @@
       "cta": "Conte como vocês falam com os clientes hoje.",
       "aboutLink": "Sua organização quer falar com clientes no Bipe ou ajudar a sustentar o Bipe? Fale com a gente.",
       "card": {
-        "title": "Fale com seus clientes no Bipe.",
-        "line": "Os dados ficam no Brasil. Para empresas, instituições e órgãos públicos."
+        "title": "Seu nome verificado em cada conversa.",
+        "line": "Preço fixo por mês, sem preço por mensagem. Para empresas, cooperativas, clínicas e órgãos públicos."
       },
       "form": {
         "organisation": "Organização",
@@ -3828,21 +3246,42 @@
         "body": "Você não precisa do formulário. Baixe o app e crie a conta em Você > Adicionar conta > Conta de trabalho. Quem atende até 1.000 pessoas usa de graça, com o mesmo selo de quem paga. Dá para criar sem CNPJ.",
         "button": "Baixar o app"
       },
-      "audiencesHeading": "Para cada tipo de organização"
+      "who": {
+        "heading": "Quem o golpista mais imita",
+        "items": [
+          {
+            "name": "Cooperativas de crédito",
+            "line": "O falso atendente pede Pix em nome da cooperativa. No Bipe, o associado vê o selo antes de pagar."
+          },
+          {
+            "name": "Escritórios de advocacia",
+            "line": "O golpe do falso advogado usa seu nome e o número do processo. Combine com o cliente que honorários e decisões só passam pelo canal com selo."
+          },
+          {
+            "name": "Clínicas e consultórios",
+            "line": "Confirmação, lembrete e cobrança na mesma conversa, com o nome da clínica verificado."
+          },
+          {
+            "name": "Prefeituras e órgãos públicos",
+            "line": "Aviso oficial com o selo do órgão. O cidadão para de receber cada programa com um toque."
+          }
+        ]
+      },
+      "priceLink": "Ver os preços"
     },
     "en": {
       "nav": "For organisations",
       "label": "For organisations",
-      "title": "Talk to your customers on Bipe, with the data in Brazil.",
-      "lede": "Bipe's data and servers stay in Brazil, under Brazilian law. Companies, institutions, associations and public bodies talk to their customers under a name verified by CNPJ. Bipe for organisations is not live yet. Tell us how you talk to your customers today and what it costs.",
+      "title": "Your verified name in every chat, at a fixed price.",
+      "lede": "Scammers copy your organisation's name and photo. On Bipe, customers see the seal with the verified CNPJ, and a copycat does not get the seal. You pay a fixed amount each month, with no price per message. Keep WhatsApp for the rest and bring the chats that involve money to Bipe: billing, bookings and notices. Bipe for organisations is not live yet.",
       "why": {
         "heading": "Why Bipe",
         "points": [
-          "Data and servers stay in Brazil.",
           "Your customers see your organisation's seal and CNPJ in every chat.",
-          "Someone who copies your name and photo does not get the seal.",
-          "Bipe has no price per message.",
-          "The code is open. Anyone can check what the app does."
+          "Someone who copies your name and photo does not get the seal. Bank, shop and public body names are reserved for the account with a verified CNPJ.",
+          "A fixed monthly price, set by the number of people you serve. There is no price per message.",
+          "Your team shares one queue, each person on their own phone.",
+          "Data and servers stay in Brazil, and the code is open."
         ]
       },
       "figureCaption": "Simulation: a clinic with a verified CNPJ confirms an appointment, and the customer answers in the same chat.",
@@ -3857,8 +3296,8 @@
       "cta": "Tell us how you talk to your customers today.",
       "aboutLink": "Does your organisation want to talk to customers on Bipe, or help carry Bipe? Write to us.",
       "card": {
-        "title": "Talk to your customers on Bipe.",
-        "line": "The data stays in Brazil. For companies, institutions and public bodies."
+        "title": "Your verified name in every chat.",
+        "line": "A fixed monthly price, with no price per message. For companies, credit unions, clinics and public bodies."
       },
       "form": {
         "organisation": "Organisation",
@@ -3936,356 +3375,30 @@
         "body": "You don't need the form. Get the app and create the account in You > Your account > Create a company account. A company that serves up to 1,000 people uses it for free, with the same badge as paying organisations. You can create it with no CNPJ.",
         "button": "Get the app"
       },
-      "audiencesHeading": "For each kind of organisation"
+      "who": {
+        "heading": "Who scammers copy most",
+        "items": [
+          {
+            "name": "Credit unions",
+            "line": "A fake agent asks for a Pix in the credit union's name. On Bipe, members see the seal before they pay."
+          },
+          {
+            "name": "Law firms",
+            "line": "The fake lawyer scam uses your name and the case number. Agree with clients that fees and rulings only go through the channel with the seal."
+          },
+          {
+            "name": "Clinics and practices",
+            "line": "Confirmations, reminders and billing in one chat, under the clinic's verified name."
+          },
+          {
+            "name": "City halls and public bodies",
+            "line": "Official notices under the body's seal. Citizens stop each programme with one tap."
+          }
+        ]
+      },
+      "priceLink": "See prices"
     }
   },
-  "organisationAudiences": [
-    {
-      "id": "government",
-      "kind": "public_body",
-      "slug": {
-        "pt": "governo",
-        "en": "government"
-      },
-      "sections": [
-        {
-          "id": "name",
-          "features": [
-            "reserved-names",
-            "lookalikes",
-            "cnpj-badge"
-          ],
-          "scene": "nome-reservado"
-        },
-        {
-          "id": "notices",
-          "features": [
-            "scam-alerts",
-            "requests",
-            "bot-mark"
-          ]
-        },
-        {
-          "id": "data",
-          "features": [
-            "brazil-servers",
-            "open-source",
-            "e2ee"
-          ]
-        },
-        {
-          "id": "price",
-          "features": []
-        }
-      ],
-      "pt": {
-        "name": "Órgãos públicos",
-        "title": "Bipe para órgãos públicos",
-        "headline": "O cidadão sabe que a mensagem é mesmo do órgão.",
-        "lede": "Os dados e os servidores do Bipe ficam no Brasil, sob a lei brasileira. Prefeituras, secretarias e autarquias falam com o cidadão com o nome verificado pelo CNPJ, e o nome do órgão fica reservado para a conta dele. O Bipe para organizações ainda não está no ar, e o piloto é gratuito.",
-        "note": "Cada recurso mostra em que ponto está. Abra o recurso para ver o status no iPhone e no Android.",
-        "sections": [
-          {
-            "heading": "O nome do órgão fica com o órgão",
-            "body": "Nomes como INSS e Correios ficam reservados para a conta com o CNPJ verificado do órgão. Quem tenta o mesmo nome com uma letra trocada, como c0rreios, também é barrado. Assim o falso servidor não consegue usar o nome do órgão para pedir dados ou dinheiro."
-          },
-          {
-            "heading": "Aviso oficial com cara de aviso oficial",
-            "body": "Um aviso de uma conta com selo de instituição aparece diferente de uma conversa comum e só abre links do site do próprio órgão. Esse aviso está em desenvolvimento. A verificação de órgão público, que confere se o CNPJ é da administração pública, ainda é um plano. O órgão pode mandar o primeiro aviso para quem verificou o CPF e deixou os avisos ligados, e a pessoa para com um toque."
-          },
-          {
-            "heading": "Dados no Brasil, código que dá para conferir",
-            "body": "Os servidores ficam no Brasil, em empresas brasileiras de hospedagem. O código é aberto, então a equipe técnica do órgão pode conferir o que o app e o servidor fazem. As conversas são protegidas de ponta a ponta, e o Bipe não lê."
-          },
-          {
-            "heading": "Preço fixo por ano, sem preço por mensagem",
-            "body": "Órgão público paga metade do preço, num contrato anual pelo número de pessoas que falam com o órgão no Bipe. Até 1.000 pessoas ativas no Bipe e 3 atendentes, é de graça. Quem só recebe avisos conta R$ 0,03 por ano, e o órgão paga metade disso. Nenhum plano cobra por mensagem, então o custo não cresce a cada aviso. Os valores saem quando o piloto terminar."
-          }
-        ],
-        "cta": "Quer testar o Bipe num serviço do seu órgão? Conte como vocês falam com o cidadão hoje."
-      },
-      "en": {
-        "name": "Public bodies",
-        "title": "Bipe for public bodies",
-        "headline": "Citizens know the message really comes from the public body.",
-        "lede": "Bipe's data and servers stay in Brazil, under Brazilian law. City halls, departments and agencies talk to citizens under a name verified by CNPJ, and the body's name is reserved for its own account. Bipe for organisations is still a proposal, and the pilot is free.",
-        "note": "Each feature shows where it stands. Open a feature to see its status on iPhone and Android.",
-        "sections": [
-          {
-            "heading": "The body's name stays with the body",
-            "body": "Names like INSS and Correios are reserved for the account with the body's verified CNPJ. Someone who tries the same name with one letter swapped, like c0rreios, is blocked too. So a fake official can't use the body's name to ask for data or money."
-          },
-          {
-            "heading": "An official notice that looks official",
-            "body": "A notice from an account with an institution badge looks different from a normal chat and only opens links to the body's own site. This notice is in development. The public body check, which confirms that a CNPJ belongs to the public administration, is still a plan. The body can send the first notice to people who verified their CPF and left notices on, and a person stops them with one tap."
-          },
-          {
-            "heading": "Data in Brazil, code you can check",
-            "body": "The servers are in Brazil, at Brazilian hosting companies. The code is open, so the body's technical team can check what the app and the server do. Chats are end-to-end encrypted, and Bipe can't read them."
-          },
-          {
-            "heading": "A fixed yearly price, no price per message",
-            "body": "A public body pays half the price, on a yearly contract by the number of people who talk with it on Bipe. Up to 1,000 active people on Bipe and 3 agents, it is free. A person who only gets notices counts R$ 0.03 a year, and the body pays half of that. No plan charges per message, so the cost doesn't grow with each notice. Amounts come out when the pilot ends."
-          }
-        ],
-        "cta": "Want to test Bipe in one of your services? Tell us how you talk to citizens today."
-      }
-    },
-    {
-      "id": "institutions",
-      "kind": "association",
-      "slug": {
-        "pt": "instituicoes",
-        "en": "institutions"
-      },
-      "sections": [
-        {
-          "id": "name",
-          "features": [
-            "cnpj-badge",
-            "reserved-names",
-            "pix-charges"
-          ],
-          "scene": "doacao-real"
-        },
-        {
-          "id": "groups",
-          "features": [
-            "group-types",
-            "polls",
-            "communities",
-            "verified-groups"
-          ]
-        },
-        {
-          "id": "scams",
-          "features": [
-            "scam-alerts",
-            "requests",
-            "money-pause"
-          ]
-        },
-        {
-          "id": "price",
-          "features": []
-        }
-      ],
-      "pt": {
-        "name": "Instituições e associações",
-        "title": "Bipe para instituições e associações",
-        "headline": "Avisos para todos, com o nome da instituição à vista.",
-        "lede": "Os dados e os servidores do Bipe ficam no Brasil, sob a lei brasileira. Escolas, igrejas, cooperativas e ONGs falam com membros e famílias com o nome verificado pelo CNPJ. Quem copia o nome e a foto da instituição não ganha o selo. O Bipe para organizações ainda não está no ar. No piloto, a instituição paga metade do preço do plano, e esse valor vira crédito no primeiro ano.",
-        "note": "Cada recurso mostra em que ponto está. Abra o recurso para ver o status no iPhone e no Android.",
-        "sections": [
-          {
-            "heading": "A doação vai para o CNPJ, não para uma chave qualquer",
-            "body": "Na conversa com a instituição, o membro vê o selo e o CNPJ. Uma cobrança por Pix mostra o nome e o CNPJ verificados de quem vai receber, e o membro paga no app do banco. A cobrança por Pix ainda é um plano."
-          },
-          {
-            "heading": "Grupos que não viram barulho",
-            "body": "Num grupo novo, o celular só toca quando alguém marca a pessoa, responde a ela ou abre uma enquete. As comunidades vão juntar vários grupos e uma sala de avisos onde só a equipe escreve. Comunidades e grupos só com verificados ainda são planos."
-          },
-          {
-            "heading": "Menos golpe em nome da instituição",
-            "body": "Quem não está nos contatos chega como pedido de conversa. A checagem procura sinais de golpe e pode mostrar um aviso. Num pedido de dinheiro suspeito, o app trava o botão de pagar por 5 segundos."
-          },
-          {
-            "heading": "Metade do preço",
-            "body": "ONGs, igrejas e associações pagam metade do preço. Até 3 atendentes e 1.000 pessoas ativas no Bipe, é de graça. Nenhum plano cobra por mensagem. Os valores saem quando o piloto terminar."
-          }
-        ],
-        "cta": "Quer testar o Bipe com a sua instituição? Conte como vocês falam com os membros hoje."
-      },
-      "en": {
-        "name": "Institutions and associations",
-        "title": "Bipe for institutions and associations",
-        "headline": "Notices for everyone, with the institution's name in plain sight.",
-        "lede": "Bipe's data and servers stay in Brazil, under Brazilian law. Schools, churches, cooperatives and NGOs talk to members and families under a name verified by CNPJ. Someone who copies the institution's name and photo doesn't get the badge. Bipe for organisations is still a proposal. In the pilot, the institution pays half the plan price, and that amount becomes credit in the first year.",
-        "note": "Each feature shows where it stands. Open a feature to see its status on iPhone and Android.",
-        "sections": [
-          {
-            "heading": "Donations go to the CNPJ, not to any Pix key",
-            "body": "In the chat with the institution, members see the badge and the CNPJ. A Pix charge shows the verified name and CNPJ of who gets the money, and the member pays in their bank app. Pix charges are still a plan."
-          },
-          {
-            "heading": "Groups that don't turn into noise",
-            "body": "In a new group, the phone only rings when someone mentions the person, replies to them or opens a poll. Communities will bring several groups together with a notices room where only the team posts. Communities and verified-only groups are still plans."
-          },
-          {
-            "heading": "Fewer scams in the institution's name",
-            "body": "People who aren't in your contacts arrive as chat requests. The check looks for signs of a scam and can show a warning. On a suspicious request for money, the app locks the pay button for 5 seconds."
-          },
-          {
-            "heading": "Half the price",
-            "body": "NGOs, churches and associations pay half the price. Up to 3 agents and 1,000 active people on Bipe, it is free. No plan charges per message. Amounts come out when the pilot ends."
-          }
-        ],
-        "cta": "Want to test Bipe with your institution? Tell us how you talk to members today."
-      }
-    },
-    {
-      "id": "finance",
-      "kind": "company",
-      "slug": {
-        "pt": "financeiro",
-        "en": "finance"
-      },
-      "sections": [
-        {
-          "id": "name",
-          "features": [
-            "reserved-names",
-            "lookalikes",
-            "cnpj-badge"
-          ],
-          "scene": "banco-real"
-        },
-        {
-          "id": "pix",
-          "features": [
-            "pix-charges",
-            "pix-check",
-            "money-pause"
-          ]
-        },
-        {
-          "id": "alerts",
-          "features": [
-            "scam-alerts",
-            "requests",
-            "no-sms"
-          ]
-        },
-        {
-          "id": "price",
-          "features": []
-        }
-      ],
-      "pt": {
-        "name": "Bancos e fintechs",
-        "title": "Bipe para bancos e fintechs",
-        "headline": "O falso atendente não consegue usar o nome do seu banco.",
-        "lede": "Os dados e os servidores do Bipe ficam no Brasil, sob a lei brasileira. No Bipe, o nome do banco fica reservado para a conta com o CNPJ verificado, e o cliente vê o selo em toda conversa. O Bipe para organizações ainda não está no ar. No piloto, o banco paga metade do preço do plano, e esse valor vira crédito no primeiro ano.",
-        "note": "Cada recurso mostra em que ponto está. Abra o recurso para ver o status no iPhone e no Android.",
-        "sections": [
-          {
-            "heading": "Só o banco usa o nome do banco",
-            "body": "O golpe do falso atendente começa com um perfil que copia o nome e a foto do banco. No Bipe, esse nome fica reservado para a conta com o CNPJ verificado, e nomes com uma letra trocada, como 1tau, também são barrados. O cliente vê o selo e o CNPJ na conversa com o banco de verdade."
-          },
-          {
-            "heading": "Pix com o nome de quem recebe",
-            "body": "Uma cobrança por Pix na conversa mostra o nome e o CNPJ verificados de quem vai receber, e o cliente paga no app do banco. Com o Conferir no Bipe, o cliente confere um código Pix antes de pagar. A cobrança por Pix ainda é um plano."
-          },
-          {
-            "heading": "Avisos para o cliente antes do golpe",
-            "body": "A checagem procura sinais de golpe nas mensagens e pode mostrar um aviso. Quem não está nos contatos chega como pedido de conversa. A conta do Bipe não usa código por SMS, então quem clona o chip do cliente não leva a conta dele."
-          },
-          {
-            "heading": "Contrato anual, sem preço por mensagem",
-            "body": "Bancos e fintechs pagam por ano pelos clientes que usam o Bipe com o banco, um valor que cresce junto com o uso e para em R$ 540 mil, mais os atendentes a mais, no máximo R$ 14 mil por ano. Todos os nomes da marca ficam reservados, com monitoramento de nomes parecidos. O selo não está à venda, e o preço paga só o serviço. Os valores saem quando o piloto terminar."
-          }
-        ],
-        "cta": "Quer testar o Bipe com os clientes do seu banco? Conte como vocês falam com eles hoje."
-      },
-      "en": {
-        "name": "Banks and fintechs",
-        "title": "Bipe for banks and fintechs",
-        "headline": "A fake support agent can't use your bank's name.",
-        "lede": "Bipe's data and servers stay in Brazil, under Brazilian law. On Bipe, the bank's name is reserved for the account with the verified CNPJ, and customers see the badge in every chat. Bipe for organisations is still a proposal. In the pilot, the bank pays half the plan price, and that amount becomes credit in the first year.",
-        "note": "Each feature shows where it stands. Open a feature to see its status on iPhone and Android.",
-        "sections": [
-          {
-            "heading": "Only the bank uses the bank's name",
-            "body": "The fake support scam starts with a profile that copies the bank's name and photo. On Bipe, that name is reserved for the account with the verified CNPJ, and names with one letter swapped, like 1tau, are blocked too. Customers see the badge and the CNPJ in the chat with the real bank."
-          },
-          {
-            "heading": "Pix with the name of who gets paid",
-            "body": "A Pix charge in the chat shows the verified name and CNPJ of who gets the money, and the customer pays in their bank app. With Check it in Bipe, the customer checks a Pix code before paying. Pix charges are still a plan."
-          },
-          {
-            "heading": "Warnings for customers before the scam",
-            "body": "The check looks for signs of a scam in messages and can show a warning. People who aren't in your contacts arrive as chat requests. A Bipe account doesn't use SMS codes, so someone who clones the customer's SIM doesn't get their account."
-          },
-          {
-            "heading": "A yearly contract, no price per message",
-            "body": "Banks and fintechs pay a yearly amount by the customers who use Bipe with the bank, which grows with use and stops at R$ 540,000, plus extra agents, at most R$ 14,000 a year. Every name of the brand is reserved, with monitoring of lookalike names. The badge isn't for sale, and the price pays only for the service. Amounts come out when the pilot ends."
-          }
-        ],
-        "cta": "Want to test Bipe with your bank's customers? Tell us how you talk to them today."
-      }
-    },
-    {
-      "id": "partners",
-      "kind": "partner",
-      "slug": {
-        "pt": "parceiros",
-        "en": "partners"
-      },
-      "sections": [
-        {
-          "id": "open",
-          "features": [
-            "open-source",
-            "e2ee",
-            "brazil-servers"
-          ]
-        },
-        {
-          "id": "api",
-          "features": [],
-          "scene": "empresa-pergunta"
-        },
-        {
-          "id": "network",
-          "features": []
-        }
-      ],
-      "pt": {
-        "name": "Parceiros de tecnologia",
-        "title": "Bipe para parceiros de tecnologia",
-        "headline": "Um padrão aberto e uma API para ligar o Bipe aos seus sistemas.",
-        "lede": "Os dados e os servidores do Bipe ficam no Brasil, sob a lei brasileira. O Bipe usa o Matrix, um protocolo aberto, e o código é aberto. Plataformas de atendimento, integradores e quem revende tecnologia podem levar o Bipe aos clientes deles. A API do Bipe para empresas ainda não está no ar.",
-        "note": "Cada recurso mostra em que ponto está. Abra o recurso para ver o status no iPhone e no Android.",
-        "sections": [
-          {
-            "heading": "Um padrão aberto",
-            "body": "O Bipe usa o Matrix, um protocolo aberto para conversas. O código do app e do servidor é aberto, então qualquer equipe pode conferir o que ele faz antes de integrar. As conversas são protegidas de ponta a ponta."
-          },
-          {
-            "heading": "Uma API para os seus sistemas",
-            "body": "A API do Bipe para empresas vai mandar mensagens, modelos e perguntas com opções, e avisar de volta quando o cliente responde. Uma plataforma de atendimento pode trazer o Bipe como mais um canal pela mesma API, e um parceiro pode instalar e rodar tudo para empresas menores. A API ainda não está no ar."
-          },
-          {
-            "heading": "Ajude a sustentar a rede",
-            "body": "A ideia é que nenhuma empresa seja dona do Bipe e que outras organizações rodem servidores do Bipe na mesma rede. Por enquanto, a Envisioning faz o app e roda os servidores no Brasil. Se sua organização quer ajudar a sustentar o Bipe, use o mesmo formulário."
-          }
-        ],
-        "cta": "Quer integrar o Bipe ou ajudar a sustentar o Bipe? Conte o que vocês fazem."
-      },
-      "en": {
-        "name": "Technology partners",
-        "title": "Bipe for technology partners",
-        "headline": "An open standard and an API to connect Bipe to your systems.",
-        "lede": "Bipe's data and servers stay in Brazil, under Brazilian law. Bipe uses Matrix, an open protocol, and the code is open. Customer service platforms, integrators and technology resellers can bring Bipe to their customers. Bipe's business API is still a proposal.",
-        "note": "Each feature shows where it stands. Open a feature to see its status on iPhone and Android.",
-        "sections": [
-          {
-            "heading": "An open standard",
-            "body": "Bipe uses Matrix, an open protocol for chat. The code of the app and the server is open, so any team can check what it does before it integrates. Chats are end-to-end encrypted."
-          },
-          {
-            "heading": "An API for your systems",
-            "body": "Bipe's business API will send messages, templates and questions with options, and call you back when the customer replies. A customer service platform can bring Bipe in as one more channel through the same API, and a partner can set up and run everything for smaller companies. The API isn't live yet."
-          },
-          {
-            "heading": "Help carry the network",
-            "body": "The idea is that no company owns Bipe and that other organisations run Bipe servers on the same network. For now, Envisioning makes the app and runs the servers in Brazil. If your organisation wants to help carry Bipe, use the same form."
-          }
-        ],
-        "cta": "Want to integrate Bipe or help carry it? Tell us what you do."
-      }
-    }
-  ],
   "technical": {
     "pt": {
       "nav": "Tecnologia",
@@ -4566,13 +3679,77 @@
         "queue"
       ],
       "pt": {
-        "title": "Para sua empresa",
-        "line": "Uma conta de trabalho no mesmo celular, para atender clientes com selo de CNPJ, agenda, catálogo e fila virtual."
+        "title": "Seu cliente sabe que é você.",
+        "line": "Selo de CNPJ em toda conversa, com agenda, catálogo e fila virtual no mesmo celular. Preço fixo por mês, sem preço por mensagem."
       },
       "en": {
-        "title": "For your business",
-        "line": "A business account on the same phone, to serve customers with a CNPJ seal, an agenda, a catalog and a virtual queue."
+        "title": "Your customers know it's you.",
+        "line": "A CNPJ seal in every chat, with an agenda, a catalog and a virtual queue on the same phone. A fixed monthly price, with no price per message."
       }
+    }
+  },
+  "withWhatsApp": {
+    "$comment": "The /bipe-e-whatsapp/ page (Digital Peace strategy, 4 December 2026): Bipe is the lane next to WhatsApp for chats with money, documents or strangers. It replaces the comparison pages. features: the cards under the lists.",
+    "features": [
+      "requests",
+      "pix-check",
+      "cnpj-badge",
+      "scam-alerts",
+      "handles"
+    ],
+    "pt": {
+      "nav": "Bipe e WhatsApp",
+      "title": "Use o Bipe ao lado do WhatsApp.",
+      "lede": "Você não precisa sair do WhatsApp. Traga para o Bipe as conversas com dinheiro, documento ou um desconhecido no meio. É nelas que o golpe acontece.",
+      "keep": {
+        "heading": "Pode continuar no WhatsApp",
+        "points": [
+          "O grupo da família e dos amigos.",
+          "Figurinha, meme e áudio do dia a dia.",
+          "Quem você conhece há anos."
+        ]
+      },
+      "move": {
+        "heading": "Traga para o Bipe",
+        "points": [
+          "Pix e pagamento: confira o código antes de pagar.",
+          "Banco, loja, clínica e escritório: a empresa verificada aparece com selo de CNPJ.",
+          "Quem você não conhece: a mensagem espera em Pedidos e não toca.",
+          "Quem pede seu número: passe seu @."
+        ]
+      },
+      "why": {
+        "heading": "Por que dá para usar os dois",
+        "body": "O Bipe é gratuito e não tem anúncio. Seu @ funciona sem mostrar o número, então ninguém precisa mudar de app de uma vez. Comece pelas conversas que pesam no bolso."
+      },
+      "cardsHeading": "O que protege essas conversas"
+    },
+    "en": {
+      "nav": "Bipe and WhatsApp",
+      "title": "Use Bipe next to WhatsApp.",
+      "lede": "You don't have to leave WhatsApp. Bring the chats with money, documents or a stranger in them to Bipe. That is where scams happen.",
+      "keep": {
+        "heading": "Keep these on WhatsApp",
+        "points": [
+          "Family and friends groups.",
+          "Stickers, memes and everyday voice notes.",
+          "People you have known for years."
+        ]
+      },
+      "move": {
+        "heading": "Bring these to Bipe",
+        "points": [
+          "Pix and payments: check the code before you pay.",
+          "Banks, shops, clinics and offices: a verified business shows its CNPJ seal.",
+          "People you don't know: the message waits in Requests and doesn't ring.",
+          "Anyone who asks for your number: share your @."
+        ]
+      },
+      "why": {
+        "heading": "Why both work",
+        "body": "Bipe is free and has no ads. Your @ works without showing your number, so nobody has to switch apps at once. Start with the chats that cost money."
+      },
+      "cardsHeading": "What protects these chats"
     }
   }
 }

@@ -109,39 +109,16 @@ for (const i of product.icps) {
   icpIds.add(i.id);
 }
 if (product.icps.filter((i) => i.current).length !== 1) fail("icps: exactly one current step");
-// Audience pages (/para/<slug>/): each names a registered ICP (ADR 0060) and is built from feature pages.
-for (const l of ["pt", "en"]) for (const k of ["nav", "title", "lede"]) if (!product.audiencesHub?.[l]?.[k]) fail(`audiencesHub.${l}.${k}`);
-const audienceSlugs = new Set();
-for (const a of product.audiences) {
-  if (!icpIds.has(a.icp)) fail(`audience ${a.id}: icp ${a.icp} is not in the register (ADR 0058)`);
-  if (!a.sections.length) fail(`audience ${a.id}: no sections`);
-  for (const s of a.sections) for (const id of s.features) if (!featureIds.has(id)) fail(`audience ${a.id}: unknown feature ${id}`);
-  for (const s of a.sections) if (s.scene !== undefined && !FIGURES.has(s.scene)) fail(`audience ${a.id}: unknown scene ${s.scene}`);
-  for (const l of ["pt", "en"]) {
-    for (const k of ["name", "title", "headline", "lede", "note", "cta", "ctaSubject"]) if (!a[l]?.[k]) fail(`audience ${a.id}: ${l}.${k}`);
-    if (a[l].sections.length !== a.sections.length || a[l].sections.some((s) => !s.heading || !s.body)) fail(`audience ${a.id}: ${l}.sections`);
-    const slug = a.slug?.[l];
-    if (!/^[a-z0-9-]+$/.test(slug ?? "") || audienceSlugs.has(`${l}/${slug}`)) fail(`audience ${a.id}: slug.${l}`);
-    audienceSlugs.add(`${l}/${slug}`);
-  }
+// /organizacoes/ (MZ, 9 December 2026): the organisations scammers copy most, one card each, no page of their own.
+for (const l of ["pt", "en"]) {
+  const o = product.organisations?.[l];
+  if (!o?.who?.heading || !o.who.items?.length || o.who.items.some((x) => !x.name || !x.line) || !o.priceLink) fail(`organisations.${l}.who/priceLink`);
 }
-// Organisation audience pages (/organizacoes/<slug>/, bipe#790): built from feature pages, each with a phone scene and a form kind.
-const ORG_KINDS = new Set(["company", "institution", "association", "public_body", "partner", "other"]);
-for (const l of ["pt", "en"]) if (!product.organisations?.[l]?.audiencesHeading) fail(`organisations.${l}.audiencesHeading`);
-const orgAudienceSlugs = new Set();
-for (const a of product.organisationAudiences) {
-  if (!ORG_KINDS.has(a.kind)) fail(`organisation audience ${a.id}: kind ${a.kind}`);
-  if (!a.sections.length) fail(`organisation audience ${a.id}: no sections`);
-  if (!a.sections.some((s) => s.scene)) fail(`organisation audience ${a.id}: no scene`);
-  for (const s of a.sections) for (const id of s.features) if (!featureIds.has(id)) fail(`organisation audience ${a.id}: unknown feature ${id}`);
-  for (const s of a.sections) if (s.scene !== undefined && !FIGURES.has(s.scene)) fail(`organisation audience ${a.id}: unknown scene ${s.scene}`);
-  for (const l of ["pt", "en"]) {
-    for (const k of ["name", "title", "headline", "lede", "note", "cta"]) if (!a[l]?.[k]) fail(`organisation audience ${a.id}: ${l}.${k}`);
-    if (a[l].sections.length !== a.sections.length || a[l].sections.some((s) => !s.heading || !s.body)) fail(`organisation audience ${a.id}: ${l}.sections`);
-    const slug = a.slug?.[l];
-    if (!/^[a-z0-9-]+$/.test(slug ?? "") || orgAudienceSlugs.has(`${l}/${slug}`)) fail(`organisation audience ${a.id}: slug.${l}`);
-    orgAudienceSlugs.add(`${l}/${slug}`);
-  }
+// /bipe-e-whatsapp/ (Digital Peace, 4 December 2026).
+for (const id of product.withWhatsApp?.features ?? []) if (!featureIds.has(id)) fail(`withWhatsApp: unknown feature ${id}`);
+for (const l of ["pt", "en"]) {
+  const w = product.withWhatsApp?.[l];
+  if (!w?.nav || !w.title || !w.lede || !w.keep?.points?.length || !w.move?.points?.length || !w.why?.body || !w.cardsHeading) fail(`withWhatsApp.${l}`);
 }
 // The price rules (ADR 0206, two meters) and the calculator on /precos/ (bipe#812).
 {
@@ -501,36 +478,9 @@ const lines = [
     return `| ${i.step} | ${i.name} (\`${i.id}\`) | ${i.who} | ${i.current ? "yes" : ""} | ${i.platforms.join(", ")} | ${i.gate.filter(ready).length} of ${i.gate.length}: ${gate} |`;
   }),
   "",
-  "## Audiences",
-  "",
-  "Pages at `/para/<slug>/` and `/en/for/<slug>/`. Each names an ICP and is built from feature pages.",
-  "",
-  "| Audience | ICP | Page (pt) | Features |",
-  "|---|---|---|---|",
-  ...product.audiences.map((a) => `| ${a.en.name} | ${a.icp} | /para/${a.slug.pt}/ | ${a.sections.flatMap((s) => s.features).join(", ")} |`),
-  "",
-  "### Organisation audiences",
-  "",
-  "Pages at `/organizacoes/<slug>/` and `/en/organisations/<slug>/` (bipe#790). Each preselects its kind in the organisation form.",
-  "",
-  "| Audience | Form kind | Page (pt) | Features |",
-  "|---|---|---|---|",
-  ...product.organisationAudiences.map((a) => `| ${a.en.name} | ${a.kind} | /organizacoes/${a.slug.pt}/ | ${a.sections.flatMap((s) => s.features).join(", ") || "none"} |`),
-  "",
-  "### Features by audience",
-  "",
-  "Which audience page uses which feature. A feature no page uses is a gap or a feature for everyone.",
-  "",
-  `| Feature | iOS | ${product.audiences.map((a) => a.en.name).join(" | ")} | Pages |`,
-  `|---|---|${product.audiences.map(() => "---|").join("")}---|`,
-  ...product.features.map((f) => {
-    const used = product.audiences.map((a) => a.sections.some((s) => s.features.includes(f.id)));
-    return `| ${f.en.name} | ${label[status(f.id).ios]} | ${used.map((u) => (u ? "x" : "")).join(" | ")} | ${used.filter(Boolean).length} |`;
-  }),
-  "",
   "## Comparison",
   "",
-  `Register \`product/compare.json\`, researched ${cmp.date}. Hub \`/compare/\`, one page per app. Source: [Bipe and WhatsApp: scam protection compared](https://docs-bipe.starlings.work/doc/strategy/bipe-and-whatsapp-scam-protection-compared-researched-12-october-2026).`,
+  `Register \`product/compare.json\`, researched ${cmp.date}. The site has no comparison pages since 9 December 2026 (\`/bipe-e-whatsapp/\` took their place); the register stays as research. Source: [Bipe and WhatsApp: scam protection compared](https://docs-bipe.starlings.work/doc/strategy/bipe-and-whatsapp-scam-protection-compared-researched-12-october-2026).`,
   "",
   `| Threat | Bipe features | ${cmp.apps.map((a) => a.name).join(" | ")} |`,
   `|---|---|${cmp.apps.map(() => "---|").join("")}`,

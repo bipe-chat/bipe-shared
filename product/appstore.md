@@ -5,7 +5,7 @@ The source of truth for the App Store and Google Play text, the screenshot panel
 Rules for the text:
 
 - Frame and claims: [Positioning: security means identity](https://docs-bipe.starlings.work/doc/strategy/positioning-security-means-identity) (ADR 0047). Voice: `bipe/docs/design/linguagem.md` (store text is Bipe voice: "para", never "pra").
-- Order (MZ, 2 November 2026): knowing who is talking first, the @ second, the scam warning third, data in Brazil fourth (with no ads in its sub), the company account fifth. Data in Brazil is the one panel title it gets, on the Brazil map; it stays out of section headings and the subtitle (bipe-chat/bipe#314, the Positioning document in Starlings). MZ, 2 November 2026: a "no ads" title over the map did not say what the map means.
+- Order (MZ, 2 November 2026): knowing who is talking first, the @ second, the scam warning third, data in Brazil fourth (with no ads in its sub), the company account fifth. Data in Brazil is the one panel title it gets, on the Brazil map; it stays out of section headings and the subtitle (bipe-chat/bipe#314, the Positioning document in Starlings). MZ, 2 November 2026: a "no ads" title over the map did not say what the map means. Since ADR 0312 (7 December 2026) data in Brazil is proof and never a title: the map panel says that nobody sells your data, and its sub names the servers in Brazil. The subtitle follows the site headline (MZ, 9 December 2026: "O chat que mostra quem é quem").
 - Claim only features whose status in `parity.json` is `built`, `testing` or `policy` on that platform. Planned features stay out.
 - Every field passes the humanizer skill. No em or en dashes.
 
@@ -53,7 +53,7 @@ Bipe Chat
 
 #### subtitle
 
-Saiba com quem está falando
+O chat que mostra quem é quem
 
 #### promotional_text
 
@@ -116,7 +116,7 @@ Bipe Chat
 
 #### subtitle
 
-Know who you're talking to
+The chat that shows who's who
 
 #### promotional_text
 
@@ -181,7 +181,7 @@ Bipe Chat
 
 #### short_description
 
-Saiba com quem está falando. Aviso de golpe e seu @ sem mostrar o número.
+O chat que mostra quem é quem. Aviso de golpe e seu @ sem mostrar o número.
 
 #### full_description
 
@@ -235,7 +235,7 @@ Bipe Chat
 
 #### short_description
 
-Know who you're talking to. Scam warnings, and your @ without your number.
+The chat that shows who's who. Scam warnings, and your @ without your number.
 
 #### full_description
 
@@ -310,10 +310,10 @@ Accessibility: Bipe works with TalkBack, Voice Access, large text, dark theme, w
 
 | slug | feature | title | sub |
 |---|---|---|---|
-| pedidos | requests | Saiba com quem está falando | Quem é novo chega como pedido. |
+| pedidos | requests | Veja quem é quem | Quem é novo chega como pedido. |
 | seu-arroba | handles | Seu @, não seu número | Passe o @ e o número fica com você. |
 | aviso-golpe | scam-alerts | Avisa quando parece golpe | Pix com pressa ganha um aviso. |
-| dados-no-brasil | - | Seus dados ficam no Brasil | Sem anúncio e sem venda de dados. |
+| dados-no-brasil | - | Ninguém vende seus dados | Servidores no Brasil, sem anúncio. |
 | empresa | agenda | Sua empresa no mesmo app | Com agenda, catálogo e fila. |
 | selo-cnpj | cnpj-badge | Empresa com nome real | O selo traz o nome da Receita. |
 | conferir-pix | pix-check | Confira o Pix | Veja o nome e o valor do código antes de pagar. |
@@ -324,10 +324,10 @@ Accessibility: Bipe works with TalkBack, Voice Access, large text, dark theme, w
 
 | slug | feature | title | sub |
 |---|---|---|---|
-| pedidos | requests | Know who you're talking to | Strangers arrive as a request. |
+| pedidos | requests | See who's who | Strangers arrive as a request. |
 | seu-arroba | handles | Your @, not your number | Share your @ and keep your number. |
 | aviso-golpe | scam-alerts | Flags what looks like a scam | A rushed Pix gets a warning. |
-| dados-no-brasil | - | Your data stays in Brazil | No ads, and no data for sale. |
+| dados-no-brasil | - | Nobody sells your data | Servers in Brazil, no ads. |
 | empresa | agenda | Your business, same app | With an agenda, a catalog and a queue. |
 | selo-cnpj | cnpj-badge | Real business names | The seal shows the registered name. |
 | conferir-pix | pix-check | Check the Pix | See the name and the amount in the code before you pay. |

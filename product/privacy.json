@@ -3,7 +3,7 @@
   "version": 1,
   "date": "2026-10-30",
   "feature": "e2ee",
-  "tentpole": "no-ads",
+  "tentpole": "calm",
   "slug": { "pt": "quem-pode-ler", "en": "who-can-read" },
   "levels": ["yes", "partial", "no"],
   "things": [

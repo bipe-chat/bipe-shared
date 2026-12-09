@@ -154,12 +154,12 @@
             "caption": "Simulação com mensagens de exemplo. O aviso usa a mesma regra do app."
           },
           {
-            "title": "Confira o nome verificado",
-            "caption": "Em breve no app. A simulação usa a mesma regra de nomes que o app vai usar."
+            "title": "Nome de banco é reservado",
+            "caption": "Simulação. A regra de nomes é a mesma do app."
           },
           {
             "title": "Quem é quem",
-            "caption": "Simulação com pessoas de exemplo. Os avisos usam os textos do app. A verificação por Pix e gov.br ainda não está no app."
+            "caption": "Simulação com pessoas de exemplo. Os avisos usam os textos do app. A verificação pelo Pix ainda não está no app."
           },
           {
             "title": "Pedido de Pix com o nome certo",
@@ -183,12 +183,12 @@
             "caption": "Simulation with sample messages. The warning uses the same rules as the app."
           },
           {
-            "title": "Check the verified name",
-            "caption": "Coming to the app. The simulation uses the same name rules the app will use."
+            "title": "Bank names are reserved",
+            "caption": "Simulation. The name rules are the same as the app's."
           },
           {
             "title": "Who is who",
-            "caption": "Simulation with sample people. The warnings use the app's own text. Pix and gov.br verification are not in the app yet."
+            "caption": "Simulation with sample people. The warnings use the app's own text. Pix verification is not in the app yet."
           },
           {
             "title": "A Pix request with the right name",
@@ -379,7 +379,7 @@
       ],
       "pt": {
         "name": "Pedidos de conversa",
-        "body": "Quem não está nos seus contatos chega como pedido. Você aceita ou ignora.",
+        "body": "Quem não está nos seus contatos chega como pedido. Você aceita ou recusa.",
         "points": [
           "Quem não está nos seus contatos chega como pedido, separado das suas conversas.",
           "Você vê o pedido antes de abrir a conversa e decide se aceita.",
@@ -388,7 +388,7 @@
       },
       "en": {
         "name": "Message requests",
-        "body": "People who aren't in your contacts arrive as a request. You accept it or ignore it.",
+        "body": "People who aren't in your contacts arrive as a request. You accept or decline it.",
         "points": [
           "People who aren't in your contacts arrive as a request, apart from your chats.",
           "You see the request before the chat opens and decide whether to accept it.",
@@ -607,16 +607,16 @@
         "en": "verified-seal"
       },
       "figures": [
-        "verificacao-pix",
+        "verificacao-govbr",
         "verificado",
         "levels"
       ],
       "pt": {
         "name": "Selo verificado",
-        "body": "Verificação gratuita pelo Pix ou pelo gov.br. O selo vem com o nome verificado.",
+        "body": "Verificação gratuita pelo gov.br. O selo vem com o nome verificado.",
         "points": [
-          "Você paga um Pix de R$ 0,01 da sua própria conta. O banco já conferiu seu nome, então o selo vem com o nome que o banco tem.",
-          "Outro caminho em estudo: assinar com a sua conta gov.br.",
+          "Você assina um documento curto do Bipe no app gov.br, com conta prata ou ouro. O selo vem com o nome que o gov.br tem.",
+          "Outro caminho, em breve: um Pix de R$ 0,01 da sua própria conta. O banco já conferiu seu nome, então o selo vem com o nome que o banco tem.",
           "O Bipe guarda o resultado, o nome verificado e um hash do CPF para limitar a uma conta verificada por CPF. O hash não é anônimo: quem tiver a chave pode testar CPFs até achar uma correspondência.",
           "É opcional. Conta sem selo funciona normal.",
           "O selo mostra o nome da comprovação. Não mostra que você conhece a pessoa nem que a mensagem é segura. Uma pessoa verificada pode aplicar golpes, e a conta pode ser invadida.",
@@ -625,10 +625,10 @@
       },
       "en": {
         "name": "Verified seal",
-        "body": "Free verification through Pix or gov.br. The seal comes with the verified name.",
+        "body": "Free verification with gov.br. The seal comes with the verified name.",
         "points": [
-          "You pay a R$ 0.01 Pix from your own account. Your bank already checked your name, so the seal carries the name your bank has.",
-          "Another route under study: sign with your gov.br account.",
+          "You sign a short Bipe document in the gov.br app, with a silver or gold account. The seal carries the name gov.br has.",
+          "Another route, coming soon: a R$ 0.01 Pix from your own account. Your bank already checked your name, so the seal carries the name your bank has.",
           "Bipe keeps the result, verified name and a CPF hash to limit each CPF to one verified account. The hash is not anonymous: someone with the key can test CPF values until finding a match.",
           "It is optional. An account without a seal works as normal.",
           "The seal shows the name from the identity proof. It does not show that you know the person or that a message is safe. A verified person can run a scam, and the account can be taken over.",
@@ -2044,11 +2044,11 @@
             "Você monta a agenda no celular: horários, serviços e quem atende. Quem atende não precisa de conta no Bipe.",
             "O horário marcado aparece num cartão na conversa com o cliente.",
             "O Bipe lembra o cliente por notificação, um dia antes e duas horas antes.",
-            "Gratuita em todos os planos, sem comissão. Planejado.",
-            "Um catálogo com os serviços e os produtos, com preço, no perfil da empresa. Planejado.",
-            "O cliente faz o pedido pelo catálogo e acompanha num cartão na conversa. Planejado.",
-            "O orçamento chega num cartão com os itens, o total e a validade, e o cliente aceita com um toque. Planejado.",
-            "Na fila virtual, o cliente entra pelo QR code da porta e espera onde quiser. Planejado."
+            "Gratuita em todos os planos, sem comissão.",
+            "Um catálogo com os serviços e os produtos, com preço, no perfil da empresa.",
+            "O cliente faz o pedido pelo catálogo e acompanha num cartão na conversa.",
+            "O orçamento chega num cartão com os itens, o total e a validade, e o cliente aceita com um toque.",
+            "Na fila virtual, o cliente entra pelo QR code da porta e espera onde quiser."
           ]
         },
         {
@@ -2185,11 +2185,11 @@
             "You set up the agenda on your phone: hours, services and who does the work. Staff need no Bipe account.",
             "Each booking shows as a card in the chat with the customer.",
             "Bipe reminds the customer by notification, one day before and two hours before.",
-            "Free on every plan, with no commission. Planned.",
-            "A catalog of services and products, with prices, on the business profile. Planned.",
-            "Customers order from the catalog and follow the order on a card in the chat. Planned.",
-            "A quote arrives as a card with the items, the total and a valid-until date, and the customer accepts it with one tap. Planned.",
-            "With the virtual queue, customers join from the QR code at the door and wait wherever they like. Planned."
+            "Free on every plan, with no commission.",
+            "A catalog of services and products, with prices, on the business profile.",
+            "Customers order from the catalog and follow the order on a card in the chat.",
+            "A quote arrives as a card with the items, the total and a valid-until date, and the customer accepts it with one tap.",
+            "With the virtual queue, customers join from the QR code at the door and wait wherever they like."
           ]
         },
         {

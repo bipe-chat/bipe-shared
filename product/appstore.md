@@ -362,16 +362,21 @@ Decisions (21 October 2026, mz can overrule):
 
 ## Age rating
 
-Answers for the App Store questionnaire (2025 version). Expected result: 13+ or 16+, set by Apple from the answers.
+Answers for the App Store questionnaire (2025 version). Expected result: 13+ or 16+, set by Apple from the answers. bipe-app `node tools/asc.mjs appstore` sends this table to App Store Connect: each question maps to the API attributes of `ageRatingDeclarations`, so a row that is missing or unknown stops the run. "None" is the lowest level of a content question.
 
 | Question | Answer | Reason |
 |---|---|---|
-| Violence, horror, sexual content, nudity, profanity, drugs, alcohol, tobacco, gambling, contests | None | The app has no such content of its own. |
+| Violence, horror, sexual content, nudity, profanity, weapons, drugs, alcohol, tobacco, gambling, simulated gambling, contests | None | The app has no such content of its own. |
 | Mature or suggestive themes | None | The app has no such content of its own. |
 | Medical or treatment information | None | The app gives no health advice. |
+| Health or wellness topics | No | The app has no health or wellness content. |
 | User-generated content | Yes | People send each other text, photos, voice and stickers. |
 | Messaging and chat | Yes | Bipe is a messaging app. |
+| Shared location | Yes | A person can send a location in a chat (App Privacy: Precise Location). |
+| Social media | No | There is no public feed. People reach each other by @ or invite. |
+| Dating and relationships | No | The app has no dating features. |
 | Unrestricted web access | No | Links open in the system browser. The app has no browser of its own. |
 | Advertising | No | Bipe has no ads (ADR 0008). |
+| Loot boxes | No | The app sells nothing. |
 | Parental controls | No | The app has none. |
-| Age assurance | No | The app does not check age. |
+| Age assurance | No | The app reads the age range the system gives; it does not verify age itself. |

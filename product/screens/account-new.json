@@ -109,7 +109,7 @@
   "notes": [
     "Every new account needs an invite (ADR 0072). Here the invite comes from the quota of the account on screen; POST /v1/me/invites uses its token.",
     "A sign-up from this window starts at signup-name. onboarding-welcome and signup-invite-code do not show. signup-invite-code shows only when signup-create gets invite_invalid (action fix).",
-    "A sign-up from this window has no inviter: signup-name does not show bipe_signup_invited_by, signup-done does not open a chat with the account on screen, and no inviter greeting is stored (ADR 0034, ADR 0138 rules 2 and 5).",
+    "A sign-up from this window shows no bipe_signup_invited_by. A personal account says hello to the account on screen: signup-done opens the chat with it and sends bipe_inviter_greeting (MZ, 16 Dec 2026; ADR 0034). A work account opens no chat and stores no greeting: it keeps its own contacts (ADR 0138 rule 1).",
     "The invite is made on the tap, never on appear, so opening and closing the window costs no invite.",
     "A first sign-up on a phone with no account keeps onboarding-welcome and signup-invite-code (account-start noAccount).",
     "Bipe logic: BipeInviteCreator and BipeInviteQuota (iOS BipeKit); myInvites, createInvite and revokeInvite in libraries/bipe BipeApiInvites (Android).",

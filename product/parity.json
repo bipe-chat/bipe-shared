@@ -5456,7 +5456,7 @@
     },
     {
       "id": "group-privacy-settings",
-      "name": "Group privacy settings: who can join, history for new members, address (bipe#772)",
+      "name": "Group privacy settings: who can join, address (bipe#772); no choice about older messages (bipe#1069)",
       "ios": {
         "status": "built",
         "evidence": [

@@ -2,7 +2,7 @@
   "id": "group-privacy",
   "title": "Group privacy",
   "flow": "groups",
-  "summary": "Who can join a group, what older messages a new member sees, and the requests to join (bipe-chat/bipe#772). Opens from the row bipe_group_privacy_title in group-details, for members who can change the join rule.",
+  "summary": "Who can join a group and the requests to join (bipe-chat/bipe#772). Opens from the row bipe_group_privacy_title in group-details, for members who can change the join rule.",
   "types": {
     "JoinRequest": {
       "userId": { "type": "string", "description": "KnockRequest.userId." },
@@ -17,18 +17,12 @@
       "values": ["invite", "knock"],
       "description": "Under bipe_group_privacy_join. invite: bipe_group_privacy_join_invite, JoinRule invite (the default of group-create). knock: bipe_group_privacy_join_knock, JoinRule knock. Another rule set by another client shows no choice selected."
     },
-    "history": {
-      "type": "enum",
-      "values": ["joined", "shared"],
-      "description": "Under bipe_group_privacy_history, with bipe_group_privacy_history_footer. joined: bipe_group_privacy_history_joined, RoomHistoryVisibility joined (default). shared: bipe_group_privacy_history_shared, RoomHistoryVisibility shared."
-    },
     "requests": {
       "type": "list",
       "of": { "type": "JoinRequest" },
       "description": "Under bipe_group_requests, from Room.subscribeToKnockRequests. Hidden when empty. Each row has bipe_group_request_accept and bipe_group_request_decline when the member can invite."
     },
     "canChangeJoin": { "type": "bool", "description": "RoomPowerLevels.canOwnUserSendState for m.room.join_rules." },
-    "canChangeHistory": { "type": "bool", "description": "RoomPowerLevels.canOwnUserSendState for m.room.history_visibility." },
     "publicationOnly": { "type": "bool", "description": "bipe_group_publication_only_title, a switch with bipe_group_publication_only_footer. True when the room state event publicationOnly.stateEvent of registries/group-power-levels.json has enabled exactly true. The SDK has no call for a custom state event, so the app reads GET /_matrix/client/v3/rooms/{roomId}/state." },
     "canChangePublicationOnly": { "type": "bool", "description": "RoomPowerLevels.canOwnUserSendState for m.room.power_levels. The event has no entry in the group's power levels, so stateDefault sets who can send it: an admin in a new group." },
     "publicFeedHandle": { "type": "string", "description": "Empty when none. bipe-chat/bipe#1260, ADR 0280 point 7c. The handle of GET /v1/me/feed when its room_id is this group, else empty and no row. Shows bipe_group_public_feed_title (with the handle) and a switch with bipe_group_public_feed_footer. Only the handle owner sees it, and only after staff linked the feed (Public Canal gate closed)." },
@@ -36,7 +30,6 @@
   },
   "actions": {
     "setJoin": { "params": { "rule": { "type": "enum", "values": ["invite", "knock"], "description": "The new rule." } }, "effect": "Room.updateJoinRules. A failure shows bipe_error_generic and keeps the old choice." },
-    "setHistory": { "params": { "visibility": { "type": "enum", "values": ["joined", "shared"], "description": "The new value." } }, "effect": "Room.updateHistoryVisibility. A failure shows bipe_error_generic." },
     "setPublicationOnly": { "params": { "enabled": { "type": "bool", "description": "The new value." } }, "effect": "Room.sendStateEventRaw with publicationOnly.stateEvent, state key empty, content {\"enabled\": true or false}. A failure shows bipe_error_generic and keeps the old value." },
     "setPublicFeed": { "params": { "enabled": { "type": "bool", "description": "The new value." } }, "effect": "PUT /v1/me/feed. Off takes the page down and stops new posts; on brings it back. A failure shows bipe_error_generic and keeps the old value." },
     "accept": { "params": { "userId": { "type": "string", "description": "A request." } }, "effect": "KnockRequestActions.accept: the person is invited and can join." },
@@ -47,10 +40,6 @@
     "bipe_group_privacy_join",
     "bipe_group_privacy_join_invite",
     "bipe_group_privacy_join_knock",
-    "bipe_group_privacy_history",
-    "bipe_group_privacy_history_joined",
-    "bipe_group_privacy_history_shared",
-    "bipe_group_privacy_history_footer",
     "bipe_group_publication_only_title",
     "bipe_group_publication_only_footer",
     "bipe_group_public_feed_title",
@@ -60,11 +49,12 @@
     "bipe_group_request_decline",
     "bipe_error_generic"
   ],
-  "sdk": ["Room.sendStateEventRaw", "Room.updateJoinRules", "Room.updateHistoryVisibility", "Room.subscribeToKnockRequests", "KnockRequest", "KnockRequestActions", "RoomInfo.joinRule", "RoomInfo.historyVisibility", "RoomPowerLevels.canOwnUserSendState"],
+  "sdk": ["Room.sendStateEventRaw", "Room.updateJoinRules", "Room.subscribeToKnockRequests", "KnockRequest", "KnockRequestActions", "RoomInfo.joinRule", "RoomPowerLevels.canOwnUserSendState"],
   "parity": ["group-privacy-settings", "group-publication-only"],
   "notes": [
     "Encryption stays on and is not a choice (security rule 13).",
     "Never world_readable.",
+    "No choice about older messages (bipe-chat/bipe#1069, ADR 0253 point 3). The screen had a choice between history visibility joined and shared. It changed only m.room.history_visibility: Bipe shares no room keys with a new member, so the member could not read older messages under shared. The screen does not read or change history visibility. group-create sets joined on a new group. A group already on shared keeps that value, with no migration. bipe-chat/bipe#1070 brings the choice back when Bipe shares keys with invited members (MSC4268).",
     "Default chosen (bipe-chat/bipe#772): no \"anyone with the link\" choice and no room address, because under ADR 0179 join rule public makes a room plain text, and public rooms are the curated open groups of ADR 0182 (bipe-chat/bipe#749). mz can overrule.",
     "A person with the group link (room-link-open) sees bipe_app_room_link_knock when the rule is knock.",
     "Publication-only (ADR 0280 point 7b, bipe-chat/bipe#1263): an existing group can turn this on and off, and the group stays encrypted and private. It does not make the group public. bipe-infra compose/synapse-modules/bipe_messaging.py enforces it on the server."

@@ -93,7 +93,7 @@ E MAIS
 
 • Conversas protegidas de ponta a ponta. Só quem está na conversa lê as mensagens. O Bipe não lê.
 • Sem código por SMS. Quem pega seu chip não pega sua conta.
-• Grupos que só tocam quando é com você, e enquetes para decidir junto.
+• Grupos com enquete: cada um vota com um toque e todo mundo vê o resultado.
 • Stickers, inclusive feitos de uma foto.
 • Chamadas de voz e vídeo protegidas de ponta a ponta, por servidores no Brasil.
 • Servidores no Brasil, de empresas brasileiras. Vale a lei brasileira, com a LGPD.
@@ -156,7 +156,7 @@ AND MORE
 
 • Chats encrypted end to end. Only the people in the chat can read the messages. Bipe can't.
 • No SMS codes. Whoever takes your SIM does not get your account.
-• Groups that only ring when it's about you, and polls to decide together.
+• Group polls: everyone votes with one tap and sees the result.
 • Stickers, including ones made from a photo.
 • Voice and video calls, end-to-end encrypted, through servers in Brazil.
 • Servers in Brazil, run by Brazilian companies. Brazilian law applies, including the LGPD.
@@ -217,7 +217,7 @@ E MAIS
 
 • Conversas protegidas de ponta a ponta. Só quem está na conversa lê as mensagens. O Bipe não lê.
 • Sem código por SMS. Quem pega seu chip não pega sua conta.
-• Grupos que só tocam quando é com você, e enquetes para decidir junto.
+• Grupos com enquete: cada um vota com um toque e todo mundo vê o resultado.
 • Stickers, inclusive feitos de uma foto.
 • Servidores no Brasil, de empresas brasileiras. Vale a lei brasileira, com a LGPD.
 
@@ -271,7 +271,7 @@ AND MORE
 
 • Chats encrypted end to end. Only the people in the chat can read the messages. Bipe can't.
 • No SMS codes. Whoever takes your SIM does not get your account.
-• Groups that only ring when it's about you, and polls to decide together.
+• Group polls: everyone votes with one tap and sees the result.
 • Stickers, including ones made from a photo.
 • Servers in Brazil, run by Brazilian companies. Brazilian law applies, including the LGPD.
 
@@ -317,7 +317,7 @@ Accessibility: Bipe works with TalkBack, Voice Access, large text, dark theme, w
 | empresa | agenda | Sua empresa no mesmo app | Com agenda, catálogo e fila. |
 | selo-cnpj | cnpj-badge | Empresa com nome real | O selo traz o nome da Receita. |
 | conferir-pix | pix-check | Confira o Pix | Veja o nome e o valor do código antes de pagar. |
-| grupos | group-types | Grupos sem barulho | O grupo só toca quando é com você. |
+| grupos | polls | Decida no grupo com enquete | Cada um vota com um toque. |
 | stickers | stickers | Sticker de qualquer foto | Transforme e mande na conversa. |
 
 ### en-US
@@ -331,7 +331,7 @@ Accessibility: Bipe works with TalkBack, Voice Access, large text, dark theme, w
 | empresa | agenda | Your business, same app | With an agenda, a catalog and a queue. |
 | selo-cnpj | cnpj-badge | Real business names | The seal shows the registered name. |
 | conferir-pix | pix-check | Check the Pix | See the name and the amount in the code before you pay. |
-| grupos | group-types | Quiet groups | A group only rings when it's about you. |
+| grupos | polls | Decide together with a poll | Everyone votes with one tap. |
 | stickers | stickers | A sticker from any photo | Make one and send it in the chat. |
 
 ## App Privacy
